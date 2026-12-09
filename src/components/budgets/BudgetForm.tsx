@@ -9,7 +9,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { isMoney, parseMoney } from '@/lib/money';
 import { format } from 'date-fns';
-import { Calculator as CalculatorIcon } from 'lucide-react';
+import { Calculator as CalculatorIcon, Loader2} from 'lucide-react';
 
 import { useUser, useFirestore } from '@/firebase';
 import { Button } from '@/components/ui/button';
@@ -124,7 +124,7 @@ export function BudgetForm({ existingBudget, onFormSubmit }: BudgetFormProps) {
           )}
         />
         <Button type="submit" disabled={form.formState.isSubmitting} className="w-full">
-            {form.formState.isSubmitting ? 'Salvando...' : isEditing ? 'Salvar Alterações' : 'Criar Orçamento'}
+            {form.formState.isSubmitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Salvando...</>) : isEditing ? 'Salvar Alterações' : 'Criar Orçamento'}
         </Button>
       </form>
     </Form>

@@ -105,8 +105,8 @@ export function AccountsTable({ accounts, onEdit }: AccountsTableProps) {
           </TableHeader>
           <TableBody>
             {accounts.length > 0 ? (
-              accounts.map((account) => (
-                <TableRow key={account.id}>
+              accounts.map((account, index) => (
+                <TableRow key={account.id} className="table-row-enter hover:bg-muted/50 transition-colors" style={{ animationDelay: `${Math.min(index * 25, 300)}ms` }}>
                   <TableCell className="font-medium">{account.name}</TableCell>
                   <TableCell>
                     <Badge variant="secondary">{accountTypeLabels[account.type] || account.type}</Badge>

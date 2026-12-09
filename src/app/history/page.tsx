@@ -13,12 +13,12 @@ import {
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Transaction } from "@/lib/definitions";
-import { Loader } from "lucide-react";
 import { TransactionDialog } from '@/components/transactions/TransactionDialog';
 import { HistoryTable } from '@/components/history/HistoryTable';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
 import { useData } from '@/context/DataContext';
+import { PageSkeleton } from '@/components/shared/PageSkeleton';
 import { MonthYearPicker } from '@/components/shared/MonthYearPicker';
 
 export default function HistoryPage() {
@@ -55,11 +55,7 @@ export default function HistoryPage() {
 
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-full">
-        <Loader className="w-8 h-8 animate-spin" />
-      </div>
-    )
+    return <PageSkeleton title="Histórico" />;
   }
   
   const handleDialogChange = (isOpen: boolean) => {
@@ -70,7 +66,7 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="animate-fluxo-enter flex flex-col gap-8">
       <PageHeader title="Histórico de Transações">
          <MonthYearPicker date={currentDate} onDateChange={setCurrentDate} />
          <TransactionDialog 

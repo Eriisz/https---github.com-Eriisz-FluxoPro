@@ -89,9 +89,9 @@ export function HistoryTable({ transactions, onEdit, total }: HistoryTableProps)
               </TableRow>
             </TableHeader>
             <TableBody>
-              {transactions.length > 0 ? transactions.map((transaction) => {
+              {transactions.length > 0 ? transactions.map((transaction, index) => {
                 return (
-                    <TableRow key={transaction.id}>
+                    <TableRow key={transaction.id} className="table-row-enter hover:bg-muted/50 transition-colors" style={{ animationDelay: `${Math.min(index * 25, 300)}ms` }}>
                     <TableCell>
                         <div className="flex items-center gap-3">
                         {transaction.type === 'income' ? <ArrowUp className="w-4 h-4 text-primary" /> : <ArrowDown className="w-4 h-4 text-destructive" />}

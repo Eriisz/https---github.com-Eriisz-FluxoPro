@@ -8,9 +8,9 @@ import { useUser, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 import type { User as UserProfile } from '@/lib/definitions';
-import { Loader } from 'lucide-react';
 import { ThemeSwitcher } from '@/components/settings/ThemeSwitcher';
 import { CsvReconciliation } from '@/components/settings/CsvReconciliation';
+import { PageSkeleton } from '@/components/shared/PageSkeleton';
 
 export default function SettingsPage() {
   const { user } = useUser();
@@ -24,15 +24,11 @@ export default function SettingsPage() {
   const { data: userProfile, isLoading } = useDoc<UserProfile>(userDocRef);
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-full">
-        <Loader className="w-8 h-8 animate-spin" />
-      </div>
-    );
+    return <PageSkeleton title="Ajustes" />;
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="animate-fluxo-enter flex flex-col gap-8">
       <PageHeader title="Ajustes" />
       <div className="grid gap-6">
         <Card className="luxury-card">

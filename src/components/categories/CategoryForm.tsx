@@ -2,6 +2,7 @@
 'use client';
 
 import React from 'react';
+import { Loader2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -154,7 +155,7 @@ export function CategoryForm({ existingCategory, onFormSubmit }: CategoryFormPro
           )}
         />
         <Button type="submit" disabled={form.formState.isSubmitting} className="w-full">
-            {form.formState.isSubmitting ? 'Salvando...' : isEditing ? 'Salvar Alterações' : 'Criar Categoria'}
+            {form.formState.isSubmitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Salvando...</>) : isEditing ? 'Salvar Alterações' : 'Criar Categoria'}
         </Button>
       </form>
     </Form>

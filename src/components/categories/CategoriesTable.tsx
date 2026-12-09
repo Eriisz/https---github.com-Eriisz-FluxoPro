@@ -85,8 +85,8 @@ export function CategoriesTable({ categories, onEdit }: CategoriesTableProps) {
           </TableHeader>
           <TableBody>
             {categories.length > 0 ? (
-              categories.map((category) => (
-                <TableRow key={category.id}>
+              categories.map((category, index) => (
+                <TableRow key={category.id} className="table-row-enter hover:bg-muted/50 transition-colors" style={{ animationDelay: `${Math.min(index * 25, 300)}ms` }} >
                   <TableCell className="font-medium">{category.name}</TableCell>
                   <TableCell>
                     <Badge variant={category.type === 'income' ? 'default': 'secondary'}>

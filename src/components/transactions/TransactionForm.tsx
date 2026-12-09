@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { transactionFormSchema, buildTransactions, editableStatus, transactionStatus, preserveScopedRecurrence, type TransactionFormValues } from '@/lib/transactions';
 import { prepareCardTransaction } from '@/lib/cards';
 import { replaceTransactions, updateTransactions } from '@/lib/transaction-writes';
-import { CalendarIcon, Calculator as CalculatorIcon, PlusCircle } from 'lucide-react';
+import { CalendarIcon, Calculator as CalculatorIcon, PlusCircle, Loader2} from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -530,7 +530,7 @@ export function TransactionForm({ accounts: initialAccounts, categories: initial
         )}
         
         <Button type="submit" disabled={isSubmitting} className="w-full">
-            {isSubmitting ? 'Salvando...' : isEditing ? 'Salvar Alterações' : 'Salvar Transação'}
+            {isSubmitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Salvando...</>) : isEditing ? 'Salvar Alterações' : 'Salvar Transação'}
         </Button>
       </form>
     </Form>

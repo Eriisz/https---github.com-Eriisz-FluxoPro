@@ -25,6 +25,7 @@ import { formatCurrency } from "@/lib/utils";
 import type { Goal } from "@/lib/definitions";
 import { PlusCircle, Target } from "lucide-react";
 import { GoalDialog } from '../goals/GoalDialog';
+import { EmptyState } from '@/components/shared/EmptyState';
 import { getGoalProgress } from '@/lib/goals';
 import { useData } from '@/context/DataContext';
 
@@ -38,16 +39,20 @@ export function GoalsCarousel({ goals }: GoalsCarouselProps) {
 
   if (!goals || goals.length === 0) {
     return (
-        <Card className="flex flex-col items-center justify-center text-center py-12 px-4 border-2 border-dashed">
-            <Target className="w-12 h-12 text-muted-foreground mb-4"/>
-            <h2 className="text-xl font-semibold">Comece a Sonhar!</h2>
-            <p className="text-muted-foreground mt-2 mb-4 max-w-sm">Crie sua primeira meta financeira e acompanhe seu progresso para transformar seus sonhos em realidade.</p>
+      <>
+        <EmptyState
+          icon={<Target className="h-7 w-7" />}
+          title="Comece a Sonhar!"
+          description="Crie sua primeira meta financeira e acompanhe seu progresso para transformar seus sonhos em realidade."
+          action={
             <Button onClick={() => setDialogOpen(true)}>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Criar Primeira Meta
+              <PlusCircle className="mr-2 h-4 w-4" />
+              Criar Primeira Meta
             </Button>
-            <GoalDialog isOpen={dialogOpen} onOpenChange={setDialogOpen} />
-        </Card>
+          }
+        />
+        <GoalDialog isOpen={dialogOpen} onOpenChange={setDialogOpen} />
+      </>
     );
   }
 
@@ -77,7 +82,7 @@ export function GoalsCarousel({ goals }: GoalsCarouselProps) {
             return (
                 <CarouselItem key={goal.id} className="md:basis-1/2 lg:basis-1/2">
                     <div className="p-1">
-                    <Card>
+                    <Card className="luxury-card hover-lift h-full">
                         <CardHeader>
                         <CardTitle>{goal.name}</CardTitle>
                         <CardDescription>

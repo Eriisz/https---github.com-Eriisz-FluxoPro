@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { DollarSign } from 'lucide-react';
+import { DollarSign, Loader2 } from 'lucide-react';
 import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
 import { useAuth } from '@/firebase';
 import { FirebaseError } from 'firebase/app';
@@ -22,12 +22,16 @@ import { FirebaseError } from 'firebase/app';
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const auth = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setError(null);
     try {
       // We are using a dummy domain since we are using phone number as the identifier
       await initiateEmailSignIn(auth, `${email}@fluxopro.com`, password);
@@ -43,17 +47,20 @@ export default function LoginPage() {
                 description = 'Telefone ou senha inválidos.';
             }
         }
+      setError(description);
       toast({
         variant: 'destructive',
         title: 'Erro de Login',
         description: description,
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
-      <Card className="mx-auto max-w-sm w-full">
+      <Card className="luxury-card animate-fluxo-enter mx-auto max-w-sm w-full">
         <CardHeader className="text-center">
           <DollarSign className="w-12 h-12 text-primary mx-auto mb-4" />
           <CardTitle className="text-2xl">Login FluxoPro</CardTitle>
@@ -71,7 +78,7 @@ export default function LoginPage() {
                 placeholder="Seu número de celular"
                 required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => { setEmail(e.target.value); setError(null); }}
                 autoComplete="tel"
               />
             </div>
@@ -84,13 +91,18 @@ export default function LoginPage() {
                 type="password"
                 required
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => { setPassword(e.target.value); setError(null); }}
                 placeholder="••••••••"
                 autoComplete="current-password"
               />
             </div>
-            <Button type="submit" className="w-full">
-              Login
+            {error && (
+              <p role="alert" className="animate-fluxo-shake rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                {error}
+              </p>
+            )}
+            <Button type="submit" className="w-full" disabled={isSubmitting}>
+              {isSubmitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Entrando...</>) : 'Login'}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">

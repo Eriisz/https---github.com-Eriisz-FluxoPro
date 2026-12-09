@@ -68,7 +68,7 @@ export function GoalCard({ goal, onEdit }: GoalCardProps) {
 
   return (
     <>
-      <Card>
+      <Card className="luxury-card hover-lift h-full">
         <CardHeader>
           <div className="flex justify-between items-start">
             <CardTitle>{goal.name}</CardTitle>
