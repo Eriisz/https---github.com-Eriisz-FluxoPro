@@ -7,6 +7,7 @@ import { ArrowDownCircle, ArrowUpCircle, RefreshCw, Scale } from "lucide-react";
 import { Button } from '../ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useData } from '@/context/DataContext';
+import { AnimatedMoney, Enter } from '@/components/shared/motion';
 
 type OverviewCardsProps = {
     monthlyNet: number;
@@ -30,11 +31,9 @@ export function OverviewCards({ monthlyNet, income, expenses, budget, spent, pen
     pending: 'Necessário para Quitar',
   };
 
-  const hiddenValue = '•••••';
-
   return (
     <div className="dash-kpis">
-      <Card className="luxury-card">
+      <Enter delay={0} className="h-full"><Card className="luxury-card hover-lift h-full">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
             Saldo do Mês
@@ -43,14 +42,15 @@ export function OverviewCards({ monthlyNet, income, expenses, budget, spent, pen
         </CardHeader>
         <CardContent>
           <div className={`text-2xl font-bold ${monthlyNet >= 0 ? 'text-primary' : 'text-destructive'}`}>
-            {isBalanceVisible ? formatCurrency(monthlyNet) : hiddenValue}
+            <AnimatedMoney value={monthlyNet} visible={isBalanceVisible} />
           </div>
           <p className="text-xs text-muted-foreground">
             Receitas recebidas menos despesas pagas
           </p>
         </CardContent>
       </Card>
-      <Card className="luxury-card">
+      </Enter>
+      <Enter delay={70} className="h-full"><Card className="luxury-card hover-lift h-full">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
             Receitas (Mês)
@@ -58,13 +58,14 @@ export function OverviewCards({ monthlyNet, income, expenses, budget, spent, pen
           <ArrowUpCircle className="h-4 w-4 text-primary" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-primary">{isBalanceVisible ? formatCurrency(income) : hiddenValue}</div>
+          <div className="text-2xl font-bold text-primary"><AnimatedMoney value={income} visible={isBalanceVisible} /></div>
           <p className="text-xs text-muted-foreground">
             Receitas recebidas no mês selecionado
           </p>
         </CardContent>
       </Card>
-      <Card className="luxury-card">
+      </Enter>
+      <Enter delay={140} className="h-full"><Card className="luxury-card hover-lift h-full">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
             Despesas (Mês)
@@ -72,13 +73,14 @@ export function OverviewCards({ monthlyNet, income, expenses, budget, spent, pen
           <ArrowDownCircle className="h-4 w-4 text-destructive" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-destructive">{isBalanceVisible ? formatCurrency(Math.abs(expenses)) : hiddenValue}</div>
+          <div className="text-2xl font-bold text-destructive"><AnimatedMoney value={Math.abs(expenses)} visible={isBalanceVisible} /></div>
            <p className="text-xs text-muted-foreground">
             Pagas, pendentes, atrasadas e a vencer no mês
           </p>
         </CardContent>
       </Card>
-      <Card className="luxury-card">
+      </Enter>
+      <Enter delay={210} className="h-full"><Card className="luxury-card hover-lift h-full">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
             {viewTitles[budgetView]}
@@ -101,7 +103,7 @@ export function OverviewCards({ monthlyNet, income, expenses, budget, spent, pen
           {budgetView === 'receivable' ? (
             <>
               <div className="text-2xl font-bold text-primary">
-                {isBalanceVisible ? formatCurrency(pendingIncome) : hiddenValue}
+                <AnimatedMoney value={pendingIncome} visible={isBalanceVisible} />
               </div>
               <p className="text-xs text-muted-foreground">
                 Receitas pendentes, atrasadas e a vencer no mês
@@ -113,15 +115,15 @@ export function OverviewCards({ monthlyNet, income, expenses, budget, spent, pen
           ) : budgetView === 'difference' ? (
             <>
               <div className={`text-2xl font-bold ${isBalanceVisible && pendingDifference < 0 ? 'text-destructive' : 'text-primary'}`}>
-                {isBalanceVisible ? formatCurrency(pendingDifference) : hiddenValue}
+                <AnimatedMoney value={pendingDifference} visible={isBalanceVisible} />
               </div>
               <p className="text-xs text-muted-foreground">A receber menos a pagar no mês</p>
               <dl className="mt-2 space-y-1 text-xs text-muted-foreground">
                 <div className="flex justify-between gap-2">
-                  <dt>A receber</dt><dd>{isBalanceVisible ? formatCurrency(pendingIncome) : hiddenValue}</dd>
+                  <dt>A receber</dt><dd><AnimatedMoney value={pendingIncome} visible={isBalanceVisible} /></dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt>A pagar</dt><dd>{isBalanceVisible ? formatCurrency(pendingExpenses) : hiddenValue}</dd>
+                  <dt>A pagar</dt><dd><AnimatedMoney value={pendingExpenses} visible={isBalanceVisible} /></dd>
                 </div>
               </dl>
               <p className="mt-2 text-xs text-muted-foreground">
@@ -136,7 +138,7 @@ export function OverviewCards({ monthlyNet, income, expenses, budget, spent, pen
           ) : budgetView === 'budget' ? (
             <>
               <div className={`text-2xl font-bold ${remainingBudget >= 0 ? 'text-foreground' : 'text-destructive'}`}>
-                {isBalanceVisible ? formatCurrency(remainingBudget) : hiddenValue}
+                <AnimatedMoney value={remainingBudget} visible={isBalanceVisible} />
               </div>
               <p className="text-xs text-muted-foreground">
                 {isBalanceVisible ? `${formatCurrency(spent)} de ${formatCurrency(budget)} gastos` : '••••• de ••••• gastos'}
@@ -145,7 +147,7 @@ export function OverviewCards({ monthlyNet, income, expenses, budget, spent, pen
           ) : (
             <>
               <div className="text-2xl font-bold text-destructive">
-                {isBalanceVisible ? formatCurrency(pendingExpenses) : hiddenValue}
+                <AnimatedMoney value={pendingExpenses} visible={isBalanceVisible} />
               </div>
               <p className="text-xs text-muted-foreground">
                 Pendentes, atrasadas e a vencer no mês
@@ -154,6 +156,7 @@ export function OverviewCards({ monthlyNet, income, expenses, budget, spent, pen
           )}
         </CardContent>
       </Card>
+      </Enter>
     </div>
   );
 }

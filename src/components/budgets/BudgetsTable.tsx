@@ -96,8 +96,8 @@ export function BudgetsTable({ budgets, onEdit }: BudgetsTableProps) {
           </TableHeader>
           <TableBody>
             {budgets.length > 0 ? (
-              budgets.map((budget) => (
-                <TableRow key={budget.id}>
+              budgets.map((budget, index) => (
+                <TableRow key={budget.id} className="table-row-enter hover:bg-muted/50 transition-colors" style={{ animationDelay: `${Math.min(index * 25, 300)}ms` }} >
                   <TableCell className="font-medium capitalize">{formatMonth(budget.month)}</TableCell>
                   <TableCell>{budget.categoryId ? categories?.find(category => category.id === budget.categoryId)?.name || "Categoria removida" : "Total do mês"}</TableCell>
                   <TableCell className="text-right">

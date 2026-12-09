@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import type { Goal } from '@/lib/definitions';
 import { contributeToGoal } from '@/lib/goal-writes';
 import { parseMoney } from '@/lib/money';
@@ -60,7 +61,7 @@ export function GoalContribution({ goal }: { goal: Goal }) {
           <p className="text-sm">Falta: {isBalanceVisible ? formatCurrency(Math.max(0, goal.targetAmount - goal.currentAmount)) : '•••••'}</p>
           <Label htmlFor={`contribution-${goal.id}`}>Valor do aporte (R$)</Label>
           <Input id={`contribution-${goal.id}`} inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value)} placeholder="100,00" disabled={saving} />
-          <Button type="submit" disabled={saving}>{saving ? 'Salvando...' : 'Confirmar aporte'}</Button>
+          <Button type="submit" disabled={saving}>{saving ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Salvando...</>) : 'Confirmar aporte'}</Button>
         </form>
       </DialogContent>
     </Dialog>

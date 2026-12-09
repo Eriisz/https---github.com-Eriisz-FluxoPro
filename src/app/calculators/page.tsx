@@ -15,7 +15,7 @@ import {
 
 export default function CalculatorsPage() {
   return (
-    <div className="flex flex-col gap-8">
+    <div className="animate-fluxo-enter flex flex-col gap-8">
       <PageHeader title="Calculadoras Financeiras" />
       <p className="text-muted-foreground -mt-6">
         Ferramentas poderosas para planejar, simular e tomar as melhores decisões para o seu futuro financeiro.

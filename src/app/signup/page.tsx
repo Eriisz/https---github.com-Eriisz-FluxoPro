@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { DollarSign } from 'lucide-react';
+import { DollarSign, Loader2 } from 'lucide-react';
 import { useAuth } from '@/firebase';
 import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
 import { doc, setDoc } from 'firebase/firestore';
@@ -26,6 +26,8 @@ export default function SignupPage() {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const auth = useAuth();
   const firestore = useFirestore();
   const router = useRouter();
@@ -33,7 +35,9 @@ export default function SignupPage() {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
     if (password !== confirmPassword) {
+      setError('As senhas não coincidem.');
       toast({
         variant: 'destructive',
         title: 'Erro de Cadastro',
@@ -41,6 +45,7 @@ export default function SignupPage() {
       });
       return;
     }
+    setIsSubmitting(true);
     try {
         // We are using a dummy domain since we are using phone number as the identifier
         const email = `${phone}@fluxopro.com`;
@@ -76,17 +81,20 @@ export default function SignupPage() {
             description = error.message;
         }
         
+        setError(description);
         toast({
             variant: 'destructive',
             title: 'Erro de Cadastro',
             description: description,
         });
+    } finally {
+        setIsSubmitting(false);
     }
   };
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
-      <Card className="mx-auto max-w-sm w-full">
+      <Card className="luxury-card animate-fluxo-enter mx-auto max-w-sm w-full">
         <CardHeader className="text-center">
           <DollarSign className="w-12 h-12 text-primary mx-auto mb-4" />
           <CardTitle className="text-2xl">Criar Conta FluxoPro</CardTitle>
@@ -144,8 +152,13 @@ export default function SignupPage() {
                 autoComplete="new-password"
               />
             </div>
-            <Button type="submit" className="w-full">
-              Criar Conta
+            {error && (
+              <p role="alert" className="animate-fluxo-shake rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                {error}
+              </p>
+            )}
+            <Button type="submit" className="w-full" disabled={isSubmitting}>
+              {isSubmitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Criando conta...</>) : 'Criar Conta'}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">

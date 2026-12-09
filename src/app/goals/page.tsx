@@ -3,11 +3,14 @@
 import { useState } from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
-import { Loader, PlusCircle } from 'lucide-react';
+import { PlusCircle, Target } from 'lucide-react';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { Enter } from '@/components/shared/motion';
 import type { Goal } from '@/lib/definitions';
 import { GoalCard } from '@/components/goals/GoalCard';
 import { GoalDialog } from '@/components/goals/GoalDialog';
 import { useData } from '@/context/DataContext';
+import { PageSkeleton } from '@/components/shared/PageSkeleton';
 import { sortGoalsByTargetDate } from '@/lib/goals';
 
 export default function GoalsPage() {
@@ -31,17 +34,13 @@ export default function GoalsPage() {
   };
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-full">
-        <Loader className="w-8 h-8 animate-spin" />
-      </div>
-    );
+    return <PageSkeleton title="Minhas Metas" />;
   }
 
   const sortedGoals = sortGoalsByTargetDate(goals || []);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="animate-fluxo-enter flex flex-col gap-8">
       <PageHeader title="Minhas Metas">
         <Button onClick={handleAddGoal}>
           <PlusCircle className="mr-2 h-4 w-4" />
@@ -51,19 +50,24 @@ export default function GoalsPage() {
       
       {sortedGoals && sortedGoals.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {sortedGoals.map((goal) => (
-            <GoalCard key={goal.id} goal={goal} onEdit={handleEditGoal} />
+          {sortedGoals.map((goal, index) => (
+            <Enter key={goal.id} delay={Math.min(index * 70, 350)} className="h-full">
+              <GoalCard goal={goal} onEdit={handleEditGoal} />
+            </Enter>
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center text-center py-16 px-4 border-2 border-dashed rounded-lg">
-            <h2 className="text-xl font-semibold">Nenhuma meta encontrada</h2>
-            <p className="text-muted-foreground mt-2 mb-4">Comece a planejar seu futuro financeiro adicionando uma nova meta.</p>
+        <EmptyState
+          icon={<Target className="h-7 w-7" />}
+          title="Nenhuma meta encontrada"
+          description="Comece a planejar seu futuro financeiro adicionando uma nova meta."
+          action={
             <Button onClick={handleAddGoal}>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Criar Primeira Meta
+              <PlusCircle className="mr-2 h-4 w-4" />
+              Criar Primeira Meta
             </Button>
-        </div>
+          }
+        />
       )}
 
       <GoalDialog

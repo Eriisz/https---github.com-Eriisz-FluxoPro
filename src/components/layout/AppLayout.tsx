@@ -159,8 +159,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
-                  className="text-base"
+                  className="relative text-base transition-all duration-200 hover:translate-x-0.5"
                 >
+                  <span
+                    aria-hidden
+                    className={`absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-full bg-primary transition-all duration-300 ${pathname === item.href ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-50'}`}
+                  />
                   <item.icon className="w-5 h-5" />
                   <span>{item.label}</span>
                 </SidebarMenuButton>
@@ -173,7 +177,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarMenu>
              <SidebarMenuItem>
                 <Link href="/settings">
-                    <SidebarMenuButton isActive={pathname === '/settings'} className="text-base">
+                    <SidebarMenuButton isActive={pathname === '/settings'} className="relative text-base transition-all duration-200 hover:translate-x-0.5">
+                        <span
+                          aria-hidden
+                          className={`absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-full bg-primary transition-all duration-300 ${pathname === '/settings' ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-50'}`}
+                        />
                         <Settings className="w-5 h-5" />
                         <span>Ajustes</span>
                     </SidebarMenuButton>
@@ -246,7 +254,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </Button>
             </div>
             <main className="flex min-w-0 flex-col flex-1 p-4 md:p-8">
-              <div className="w-full max-w-7xl mx-auto">
+              <div key={pathname} className="animate-fluxo-enter w-full max-w-7xl mx-auto">
                 {children}
               </div>
             </main>

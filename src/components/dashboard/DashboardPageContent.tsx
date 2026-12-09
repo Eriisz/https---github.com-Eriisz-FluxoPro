@@ -7,7 +7,8 @@ import { CategoryChart, MonthlyFlowChart } from '@/components/dashboard/Charts';
 import { RecentTransactions } from '@/components/dashboard/RecentTransactions';
 import { TransactionDialog } from '@/components/transactions/TransactionDialog';
 import { subMonths, format } from 'date-fns';
-import { Loader } from 'lucide-react';
+import { DashboardSkeleton } from '@/components/shared/PageSkeleton';
+import { Enter } from '@/components/shared/motion';
 import { useData } from '@/context/DataContext';
 import { GoalsCarousel } from '@/components/dashboard/GoalsCarousel';
 import { SummaryReport } from '@/components/dashboard/SummaryReport';
@@ -156,11 +157,7 @@ export function DashboardPageContent() {
   }, [accounts, categories, allTransactions, budgets, currentDate, isDataLoading]);
 
   if (isDataLoading || isCalculating) {
-    return (
-      <div className="flex items-center justify-center">
-        <Loader className="h-8 w-8 animate-spin" />
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   const {
@@ -197,34 +194,48 @@ export function DashboardPageContent() {
         />
       </section>
 
-      <InsightsBanner
-        isDemo={isDemo}
-        income={income}
-        expenses={allExpenses}
-        categorySpending={categorySpending}
-        pendingExpenses={pendingExpenses}
-        budget={totalBudget}
-        spent={spentThisMonth}
-      />
+      <Enter delay={120}>
+        <InsightsBanner
+          isDemo={isDemo}
+          income={income}
+          expenses={allExpenses}
+          categorySpending={categorySpending}
+          pendingExpenses={pendingExpenses}
+          budget={totalBudget}
+          spent={spentThisMonth}
+        />
+      </Enter>
 
-      <ReminderCenter compact />
-      <GoalsCarousel goals={goals || []} />
+      <Enter delay={180}>
+        <ReminderCenter compact />
+      </Enter>
+      <Enter delay={240}>
+        <GoalsCarousel goals={goals || []} />
+      </Enter>
 
-      <div className="dash-charts">
-        <MonthlyFlowChart data={monthlyFlow} />
-        <CategoryChart data={categorySpending} />
-      </div>
+      <Enter delay={300} key={format(currentDate, 'yyyy-MM')}>
+        <div className="dash-charts">
+          <MonthlyFlowChart data={monthlyFlow} />
+          <CategoryChart data={categorySpending} />
+        </div>
+      </Enter>
 
-      <CashFlowForecast accounts={accounts || []} transactions={allTransactions || []} />
+      <Enter delay={360}>
+        <CashFlowForecast accounts={accounts || []} transactions={allTransactions || []} />
+      </Enter>
 
-      <SummaryReport
-        monthlyData={selectedMonthTransactions}
-        yearlyData={selectedYearTransactions}
-        categories={categories || []}
-        periodDate={currentDate}
-      />
+      <Enter delay={420}>
+        <SummaryReport
+          monthlyData={selectedMonthTransactions}
+          yearlyData={selectedYearTransactions}
+          categories={categories || []}
+          periodDate={currentDate}
+        />
+      </Enter>
 
-      <RecentTransactions transactions={recentTransactions} isDemo={isDemo} />
+      <Enter delay={480}>
+        <RecentTransactions transactions={recentTransactions} isDemo={isDemo} />
+      </Enter>
     </div>
   );
 }

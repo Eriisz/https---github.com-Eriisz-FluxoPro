@@ -78,11 +78,15 @@ export function CategoryChart({ data }: { data: { category: string, total: numbe
                 content={<CustomTooltip />}
              />
             <Pie
+              key={data.map((d) => `${d.category}:${d.total}`).join('|')}
               data={data}
               dataKey="total"
               nameKey="category"
               innerRadius={60}
               strokeWidth={5}
+              isAnimationActive
+              animationDuration={700}
+              animationBegin={0}
               label={isBalanceVisible ? undefined : () => ''}
             >
               {data.map((entry, index) => (
@@ -132,8 +136,8 @@ export function MonthlyFlowChart({ data }: { data: any[] }) {
                 content={<ChartTooltipContent formatter={(value) => isBalanceVisible ? formatCurrency(Number(value)) : '•••••'} />}
             />
             <ChartLegend content={<ChartLegendContent />} />
-            <Bar dataKey="income" fill="hsl(var(--income))" radius={6} />
-            <Bar dataKey="expenses" fill="hsl(var(--expense))" radius={6} />
+            <Bar dataKey="income" fill="hsl(var(--income))" radius={6} isAnimationActive animationDuration={700} />
+            <Bar dataKey="expenses" fill="hsl(var(--expense))" radius={6} isAnimationActive animationDuration={700} />
           </BarChart>
         </ChartContainer>
       </CardContent>

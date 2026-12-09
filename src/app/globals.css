@@ -196,6 +196,57 @@
       0 24px 50px -28px rgb(0 0 0 / 0.55);
   }
 
+  /* ---- Polimento premium: movimento funcional ---- */
+  /* Entrada suave: usada para cards, seções e páginas. O atraso vem de
+     style={{ animationDelay }} no componente, para o efeito em cascata. */
+  @keyframes fluxo-fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fluxo-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fluxo-shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  @keyframes fluxo-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+
+  .animate-fluxo-enter {
+    animation: fluxo-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fluxo-fade-in {
+    animation: fluxo-fade-in 0.35s ease-out both;
+  }
+  .animate-fluxo-shake {
+    animation: fluxo-shake 0.45s ease-in-out both;
+  }
+  /* Elevação leve ao passar o mouse: confirma que o card é interativo. */
+  .hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.14),
+      0 28px 55px -28px rgb(0 0 0 / 0.6);
+  }
+  /* Esqueleto com brilho em movimento, para o carregamento do painel. */
+  .animate-fluxo-shimmer {
+    background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted) / 0.55) 50%, hsl(var(--muted)) 75%);
+    background-size: 200% 100%;
+    animation: fluxo-shimmer 1.4s linear infinite;
+  }
+  /* Linha de tabela: entrada em sequência + destaque ao passar o mouse. */
+  .table-row-enter {
+    animation: fluxo-fade-in 0.35s ease-out both;
+  }
+
   .dash-stack {
     @apply flex flex-col gap-8;
   }
@@ -207,6 +258,27 @@
   }
   .dash-charts > * {
     min-width: 0;
+  }
+}
+
+/* Respeita quem desativa animações no sistema: tudo aparece direto. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fluxo-enter,
+  .animate-fluxo-fade-in,
+  .animate-fluxo-shake,
+  .animate-fluxo-shimmer,
+  .table-row-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hover-lift,
+  .hover-lift:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
 

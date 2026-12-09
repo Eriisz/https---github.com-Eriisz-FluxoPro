@@ -3,11 +3,12 @@
 import { useState } from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
-import { Loader, PlusCircle } from 'lucide-react';
+import { PlusCircle } from 'lucide-react';
 import type { Category } from '@/lib/definitions';
 import { CategoriesTable } from '@/components/categories/CategoriesTable';
 import { CategoryDialog } from '@/components/categories/CategoryDialog';
 import { useData } from '@/context/DataContext';
+import { PageSkeleton } from '@/components/shared/PageSkeleton';
 
 export default function CategoriesPage() {
   const { categories, isLoading } = useData();
@@ -25,15 +26,11 @@ export default function CategoriesPage() {
   };
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-full">
-        <Loader className="w-8 h-8 animate-spin" />
-      </div>
-    );
+    return <PageSkeleton title="Gerenciar Categorias" />;
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="animate-fluxo-enter flex flex-col gap-8">
       <PageHeader title="Gerenciar Categorias">
         <Button onClick={handleAddCategory}>
           <PlusCircle className="mr-2 h-4 w-4" />
