@@ -2,7 +2,8 @@
 
 import { CardInvoices } from '@/components/cards/CardInvoices';
 import Link from 'next/link';
-import { ArrowRight, CircleHelp, DollarSign, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BrainCircuit, CircleHelp, ShieldCheck } from 'lucide-react';
+import { FluxoProMark } from '@/components/brand/FluxoProLogo';
 import { DemoDataProvider } from '@/context/DataContext';
 import { DashboardPageContent } from '@/components/dashboard/DashboardPageContent';
 import { Button } from '@/components/ui/button';
@@ -14,9 +15,7 @@ export default function DemoPage() {
       <div className="mx-auto w-full max-w-7xl space-y-6">
         <section className="flex flex-col gap-4 rounded-xl border border-primary/20 bg-card/80 p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex items-start gap-3">
-            <div className="rounded-full bg-primary/10 p-2.5 text-primary">
-              <DollarSign className="h-6 w-6" aria-hidden="true" />
-            </div>
+            <FluxoProMark className="h-11 w-11" />
             <div>
               <p className="font-semibold">Demonstração FluxoPro</p>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -57,8 +56,8 @@ export default function DemoPage() {
             <CardContent className="flex gap-3 p-4">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">2</span>
               <div>
-                <p className="font-medium">Antecipe o caixa</p>
-                <a href="#cash-flow-forecast" className="text-sm text-muted-foreground underline underline-offset-4">Projeção diária de saldo</a>
+                <p className="font-medium">Veja a inteligência</p>
+                <a href="#cash-flow-forecast" className="text-sm text-muted-foreground underline underline-offset-4">Score, valor seguro e próximas ações</a>
               </div>
             </CardContent>
           </Card>

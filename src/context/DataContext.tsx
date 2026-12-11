@@ -34,6 +34,7 @@ function buildDemoData(referenceDate: Date) {
     { id: 'transport', userId: demoUserId, name: 'Transporte', color: '#8b5cf6', type: 'expense' },
     { id: 'health', userId: demoUserId, name: 'Saúde', color: '#ec4899', type: 'expense' },
     { id: 'leisure', userId: demoUserId, name: 'Lazer', color: '#06b6d4', type: 'expense' },
+    { id: 'subscriptions', userId: demoUserId, name: 'Assinaturas', color: '#a855f7', type: 'expense' },
   ];
   const transactions: Transaction[] = [];
 
@@ -61,7 +62,7 @@ function buildDemoData(referenceDate: Date) {
       },
       {
         description: 'Mercado',
-        value: -950,
+        value: -880,
         date: dateAtNoon(month.getFullYear(), month.getMonth(), 12),
         categoryId: 'food',
         accountId: 'checking',
@@ -88,9 +89,36 @@ function buildDemoData(referenceDate: Date) {
       },
       {
         description: 'Restaurantes e lazer',
-        value: -1000,
+        value: -850,
         date: dateAtNoon(month.getFullYear(), month.getMonth(), 24),
         categoryId: 'leisure',
+        accountId: 'checking',
+        type: 'expense',
+        status: 'PAID',
+      },
+      {
+        description: 'Streaming de vídeo',
+        value: -39.9,
+        date: dateAtNoon(month.getFullYear(), month.getMonth(), 8),
+        categoryId: 'subscriptions',
+        accountId: 'checking',
+        type: 'expense',
+        status: 'PAID',
+      },
+      {
+        description: 'Academia',
+        value: -119,
+        date: dateAtNoon(month.getFullYear(), month.getMonth(), 10),
+        categoryId: 'health',
+        accountId: 'checking',
+        type: 'expense',
+        status: 'PAID',
+      },
+      {
+        description: 'Internet residencial',
+        value: -99.9,
+        date: dateAtNoon(month.getFullYear(), month.getMonth(), 15),
+        categoryId: 'housing',
         accountId: 'checking',
         type: 'expense',
         status: 'PAID',
@@ -108,6 +136,15 @@ function buildDemoData(referenceDate: Date) {
           accountId: 'checking',
           type: 'expense',
           status: 'PENDING',
+        },
+        {
+          description: 'Transporte',
+          value: -700,
+          date: dateAtNoon(month.getFullYear(), month.getMonth(), 18),
+          categoryId: 'transport',
+          accountId: 'checking',
+          type: 'expense',
+          status: 'PAID',
         },
         {
           description: 'Projeto extra',
@@ -146,7 +183,7 @@ function buildDemoData(referenceDate: Date) {
       id: 'current-month-budget',
       userId: demoUserId,
       month: `${referenceDate.getFullYear()}-${String(referenceDate.getMonth() + 1).padStart(2, '0')}`,
-      limit: 6500,
+      limit: 7200,
     }, { id: 'food-budget', userId: demoUserId, month: `${referenceDate.getFullYear()}-${String(referenceDate.getMonth() + 1).padStart(2, '0')}`, limit: 1000, categoryId: 'food' }],
     goals: [{
       id: 'emergency-fund',

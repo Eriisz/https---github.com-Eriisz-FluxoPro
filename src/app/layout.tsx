@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { AppLayout } from '@/components/layout/AppLayout';
@@ -8,8 +8,39 @@ import { AppearanceProvider } from '@/context/AppearanceContext';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export const metadata: Metadata = {
-  title: 'FluxoPro - Gestão Financeira PRO',
-  description: 'Controle suas finanças de forma inteligente e automatizada.',
+  metadataBase: new URL('https://https-githubcom-eriisz-fluxopro.vercel.app'),
+  title: {
+    default: 'FluxoPro — Seu dinheiro em fluxo',
+    template: '%s | FluxoPro',
+  },
+  description:
+    'Inteligência financeira pessoal sem conectar sua conta bancária: score de saúde financeira, valor seguro para gastar, fôlego de caixa, cenários de 12 meses e próximas ações.',
+  applicationName: 'FluxoPro',
+  keywords: ['finanças pessoais', 'orçamento', 'metas financeiras', 'cartão de crédito', 'score financeiro', 'FluxoPro'],
+  authors: [{ name: 'FluxoPro' }],
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: 'FluxoPro',
+    title: 'FluxoPro — Seu dinheiro em fluxo',
+    description:
+      'Saiba quanto pode gastar, quanto fôlego você tem e qual é a próxima melhor ação com seu dinheiro.',
+    url: '/comercial',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'FluxoPro — Seu dinheiro em fluxo',
+    description:
+      'Score financeiro, valor seguro para gastar, cenários e próximas ações — sem Open Finance.',
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f7f2e7' },
+    { media: '(prefers-color-scheme: dark)', color: '#14100a' },
+  ],
 };
 
 const applyTheme = `

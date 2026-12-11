@@ -16,6 +16,7 @@ import { MonthYearPicker } from '@/components/shared/MonthYearPicker';
 import { InsightsBanner } from '@/components/dashboard/InsightsBanner';
 import { CashFlowForecast } from '@/components/dashboard/CashFlowForecast';
 import { ReminderCenter } from '@/components/reminders/ReminderCenter';
+import { CommercialCommand } from '@/components/dashboard/CommercialCommand';
 import { transactionCycle } from '@/lib/cards';
 import type { Transaction } from '@/lib/definitions';
 import {
@@ -193,6 +194,10 @@ export function DashboardPageContent() {
           pendingIncome={pendingIncome}
         />
       </section>
+
+      <Enter delay={90}>
+        <CommercialCommand />
+      </Enter>
 
       <Enter delay={120}>
         <InsightsBanner

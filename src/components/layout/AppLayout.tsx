@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/sidebar';
 import {
   CreditCard, Bell,  Import,
-  DollarSign,
+  BrainCircuit,
   Landmark,
   LayoutDashboard,
   Wallet,
@@ -42,10 +42,12 @@ import { doc } from 'firebase/firestore';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useData } from '@/context/DataContext';
 import { GlobalSearch } from '@/components/search/GlobalSearch';
+import { FluxoProLogo, FluxoProMark } from '@/components/brand/FluxoProLogo';
 
 
 const navItems = [
   { href: '/', label: 'Painel', icon: LayoutDashboard },
+  { href: '/inteligencia', label: 'Inteligência', icon: BrainCircuit },
   { href: '/history', label: 'Histórico', icon: Wallet },
   { href: '/accounts', label: 'Contas', icon: Landmark },
   { href: '/cards', label: 'Faturas', icon: CreditCard },
@@ -67,7 +69,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const [authWaitTimedOut, setAuthWaitTimedOut] = React.useState(false);
 
   const isAuthPage = pathname === '/login' || pathname === '/signup';
-  const isPublicPage = isAuthPage || pathname === '/demo';
+  const isPublicPage =
+    isAuthPage ||
+    pathname === '/demo' ||
+    pathname === '/comercial' ||
+    pathname === '/planos' ||
+    pathname === '/privacidade' ||
+    pathname === '/termos';
 
   React.useEffect(() => {
     if (!isUserLoading) {
@@ -142,9 +150,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const sidebarContent = (
     <>
       <SidebarHeader className="p-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <DollarSign className="w-8 h-8 text-primary" />
-          <h1 className="text-2xl font-bold text-foreground font-headline">FluxoPro</h1>
+        <Link href="/" aria-label="FluxoPro — Painel">
+          <FluxoProLogo showTagline />
         </Link>
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon" onClick={toggleBalanceVisibility} className="text-foreground">
@@ -229,9 +236,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <Sidebar variant="sidebar" collapsible="none">{sidebarContent}</Sidebar>
               </SheetContent>
             </Sheet>
-            <Link href="/" className="flex items-center gap-2 ml-4">
-              <DollarSign className="w-7 h-7 text-primary" />
-              <h1 className="text-xl font-bold text-foreground font-headline">FluxoPro</h1>
+            <Link href="/" className="ml-4 flex items-center gap-2" aria-label="FluxoPro — Painel">
+              <FluxoProMark className="h-8 w-8" />
+              <span className="font-headline text-xl font-bold text-foreground">
+                Fluxo<span className="text-primary">Pro</span>
+              </span>
             </Link>
             <div className="ml-auto flex items-center">
               <Button variant="ghost" size="icon" onClick={() => window.dispatchEvent(new Event('fluxopro:open-search'))}>

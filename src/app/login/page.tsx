@@ -14,7 +14,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { DollarSign, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { FluxoProLogo } from '@/components/brand/FluxoProLogo';
 import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
 import { useAuth } from '@/firebase';
 import { FirebaseError } from 'firebase/app';
@@ -62,7 +63,7 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-screen bg-background">
       <Card className="luxury-card animate-fluxo-enter mx-auto max-w-sm w-full">
         <CardHeader className="text-center">
-          <DollarSign className="w-12 h-12 text-primary mx-auto mb-4" />
+          <div className="mb-4 flex justify-center"><FluxoProLogo showTagline markClassName="h-12 w-12" /></div>
           <CardTitle className="text-2xl">Login FluxoPro</CardTitle>
           <CardDescription>
             Digite seu celular e senha para acessar sua conta
