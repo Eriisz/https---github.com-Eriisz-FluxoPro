@@ -64,8 +64,10 @@ export function PublicFooter() {
         </nav>
         <nav aria-label="Legal" className="space-y-3 text-sm">
           <p className="font-semibold">Legal</p>
-          <Link href="/privacidade" className="block text-muted-foreground hover:text-foreground">Privacidade</Link>
+          <Link href="/privacidade" className="block text-muted-foreground hover:text-foreground">Privacidade (LGPD)</Link>
           <Link href="/termos" className="block text-muted-foreground hover:text-foreground">Termos de uso</Link>
+          <Link href="/cookies" className="block text-muted-foreground hover:text-foreground">Cookies e armazenamento local</Link>
+          <Link href="/excluir-conta" className="block text-muted-foreground hover:text-foreground">Excluir minha conta</Link>
           <Link href="/login" className="block text-muted-foreground hover:text-foreground">Entrar</Link>
         </nav>
       </div>

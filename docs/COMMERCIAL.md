@@ -92,9 +92,18 @@ transações, calcula com segurança para dados vazios/inválidos:
 - [ ] Domínio próprio + HTTPS e `metadataBase` atualizado para o domínio final.
 - [ ] Provedor de cobrança (checkout, webhooks, cancelamento, reembolso, impostos/notas).
 - [ ] Gate de recursos por plano no servidor (não só na interface).
-- [ ] Canal de suporte (e-mail/WhatsApp) e página de ajuda.
+- [x] Canal de suporte por e-mail definido (eriisz188@gmail.com); página de ajuda ainda pendente.
 - [ ] Revisão jurídica de privacidade/termos com dados reais da empresa operadora.
-- [ ] LGPD operacional: exportação, exclusão de conta/dados e registro de consentimentos.
+- [x] LGPD operacional: páginas completas `/termos`, `/privacidade`, `/cookies`
+      e `/excluir-conta` (versões em `src/lib/legal.ts`), aceite separado e
+      registrado no cadastro, aviso de aceite para contas antigas, exportação
+      JSON completo + CSV de lançamentos, revogação de consentimentos opcionais
+      e exclusão real de conta/dados em Ajustes → Privacidade e seus dados.
+- [x] `LEGAL_CONFIG` em `src/lib/legal.ts` preenchido e publicado em
+      12/12/2026 com autorização da operadora: controlador Eris
+      (Salvador/BA, documento não divulgado) e eriisz188@gmail.com como
+      suporte e canal do encarregado/DPO. Páginas legais no ar em
+      `/termos`, `/privacidade`, `/cookies` e `/excluir-conta`.
 - [ ] Analytics de produto e funil (landing → demo → cadastro → primeiro extrato).
 - [ ] PWA: ícones PNG 192/512 (incl. maskable), screenshots e teste de instalação.
 - [ ] Lojas de aplicativo, se for o canal escolhido (empacotamento e políticas).
@@ -108,6 +117,7 @@ transações, calcula com segurança para dados vazios/inválidos:
 npm install
 npm run dev            # desenvolvimento
 npm run verify:commercial   # simulações do motor comercial (4 personas)
+npm run verify:legal        # aceite versionado e exportação JSON/CSV
 npm run verify:expenses
 npm run verify:goals
 npm run verify:integrity

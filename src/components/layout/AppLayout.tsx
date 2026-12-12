@@ -43,6 +43,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useData } from '@/context/DataContext';
 import { GlobalSearch } from '@/components/search/GlobalSearch';
 import { FluxoProLogo, FluxoProMark } from '@/components/brand/FluxoProLogo';
+import { LegalAcceptanceBanner } from '@/components/legal/LegalAcceptanceBanner';
 
 
 const navItems = [
@@ -75,7 +76,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     pathname === '/comercial' ||
     pathname === '/planos' ||
     pathname === '/privacidade' ||
-    pathname === '/termos';
+    pathname === '/termos' ||
+    pathname === '/cookies' ||
+    pathname === '/excluir-conta';
 
   React.useEffect(() => {
     if (!isUserLoading) {
@@ -264,6 +267,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
             <main className="flex min-w-0 flex-col flex-1 p-4 md:p-8">
               <div key={pathname} className="animate-fluxo-enter w-full max-w-7xl mx-auto">
+                <LegalAcceptanceBanner userProfile={userProfile} isProfileLoading={isProfileLoading} />
                 {children}
               </div>
             </main>

@@ -10,7 +10,10 @@ import { useFirestore } from '@/firebase';
 import type { User as UserProfile } from '@/lib/definitions';
 import { ThemeSwitcher } from '@/components/settings/ThemeSwitcher';
 import { CsvReconciliation } from '@/components/settings/CsvReconciliation';
+import { NativeAppCard } from '@/components/native/NativeAppCard';
 import { PageSkeleton } from '@/components/shared/PageSkeleton';
+import { PrivacyDataCard } from '@/components/legal/PrivacyDataCard';
+import Link from 'next/link';
 
 export default function SettingsPage() {
   const { user } = useUser();
@@ -55,11 +58,17 @@ export default function SettingsPage() {
             </CardContent>
         </Card>
 
+        <PrivacyDataCard userProfile={userProfile} />
+        <NativeAppCard />
         <ImportExport />
         <CsvReconciliation />
       </div>
       <footer className="text-center text-sm text-muted-foreground mt-8">
-        © 2024 FluxoPro. Todos os direitos reservados para Eris dos Reis.
+        FluxoPro — Seu dinheiro em fluxo. {' '}
+        <Link href="/termos" className="underline underline-offset-4">Termos</Link>{' · '}
+        <Link href="/privacidade" className="underline underline-offset-4">Privacidade</Link>{' · '}
+        <Link href="/cookies" className="underline underline-offset-4">Cookies</Link>{' · '}
+        <Link href="/excluir-conta" className="underline underline-offset-4">Excluir conta</Link>
       </footer>
     </div>
   );

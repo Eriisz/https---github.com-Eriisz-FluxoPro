@@ -61,6 +61,8 @@ export type User = {
     name: string;
     phoneNumber: string;
     createdAt: string;
+    legalAcceptance?: import('@/lib/legal').LegalAcceptance;
+    consents?: import('@/lib/legal').OptionalConsents;
 }
     
     

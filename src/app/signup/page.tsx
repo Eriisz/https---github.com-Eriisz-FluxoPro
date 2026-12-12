@@ -21,6 +21,8 @@ import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
 import { doc, setDoc } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 import { FirebaseError } from 'firebase/app';
+import { Checkbox } from '@/components/ui/checkbox';
+import { buildLegalAcceptance, LEGAL_VERSIONS } from '@/lib/legal';
 
 export default function SignupPage() {
   const [name, setName] = useState('');
@@ -29,6 +31,9 @@ export default function SignupPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
+  const [wantsCommunications, setWantsCommunications] = useState(false);
   const auth = useAuth();
   const firestore = useFirestore();
   const router = useRouter();
@@ -44,6 +49,10 @@ export default function SignupPage() {
         title: 'Erro de Cadastro',
         description: 'As senhas não coincidem.',
       });
+      return;
+    }
+    if (!acceptedTerms || !acceptedPrivacy) {
+      setError('Para criar a conta, aceite os Termos de uso e a Política de Privacidade.');
       return;
     }
     setIsSubmitting(true);
@@ -62,6 +71,11 @@ export default function SignupPage() {
                 name: name,
                 phoneNumber: phone,
                 createdAt: new Date().toISOString(),
+                legalAcceptance: buildLegalAcceptance('signup-checkbox'),
+                consents: {
+                    productCommunications: wantsCommunications,
+                    productCommunicationsUpdatedAt: new Date().toISOString(),
+                },
             }, { merge: true });
         }
         
@@ -153,12 +167,26 @@ export default function SignupPage() {
                 autoComplete="new-password"
               />
             </div>
+            <div className="grid gap-3 rounded-md border border-primary/15 bg-primary/5 p-3 text-sm">
+              <label className="flex items-start gap-2">
+                <Checkbox checked={acceptedTerms} onCheckedChange={(v) => setAcceptedTerms(v === true)} aria-label="Aceitar Termos de uso" />
+                <span>Li e aceito os <Link href="/termos" target="_blank" className="font-medium text-primary underline underline-offset-4">Termos de uso</Link> (v{LEGAL_VERSIONS.terms}).</span>
+              </label>
+              <label className="flex items-start gap-2">
+                <Checkbox checked={acceptedPrivacy} onCheckedChange={(v) => setAcceptedPrivacy(v === true)} aria-label="Aceitar Política de Privacidade" />
+                <span>Li e aceito a <Link href="/privacidade" target="_blank" className="font-medium text-primary underline underline-offset-4">Política de Privacidade (LGPD)</Link> (v{LEGAL_VERSIONS.privacy}) e a página de <Link href="/cookies" target="_blank" className="font-medium text-primary underline underline-offset-4">Cookies</Link>.</span>
+              </label>
+              <label className="flex items-start gap-2 text-muted-foreground">
+                <Checkbox checked={wantsCommunications} onCheckedChange={(v) => setWantsCommunications(v === true)} aria-label="Receber comunicações do produto (opcional)" />
+                <span>Opcional: quero receber comunicações sobre novidades do FluxoPro. Posso revogar em Ajustes.</span>
+              </label>
+            </div>
             {error && (
               <p role="alert" className="animate-fluxo-shake rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
                 {error}
               </p>
             )}
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
+            <Button type="submit" className="w-full" disabled={isSubmitting || !acceptedTerms || !acceptedPrivacy}>
               {isSubmitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Criando conta...</>) : 'Criar Conta'}
             </Button>
           </form>

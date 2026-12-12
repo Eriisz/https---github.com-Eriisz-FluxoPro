@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import { NativeShell } from '@/components/native/NativeShell';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { FirebaseClientProvider } from '@/firebase';
 import { DataProvider } from '@/context/DataContext';
@@ -83,6 +84,7 @@ export default function RootLayout({
             </DataProvider>
           </AppearanceProvider>
           <Toaster />
+          <NativeShell />
         </FirebaseClientProvider>
         <SpeedInsights />
       </body>
