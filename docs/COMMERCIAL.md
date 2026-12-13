@@ -107,6 +107,24 @@ transações, calcula com segurança para dados vazios/inválidos:
 - [ ] Analytics de produto e funil (landing → demo → cadastro → primeiro extrato).
 - [ ] PWA: ícones PNG 192/512 (incl. maskable), screenshots e teste de instalação.
 - [ ] Lojas de aplicativo, se for o canal escolhido (empacotamento e políticas).
+- [x] Recuperação de acesso: mostrar/ocultar senha em todos os campos;
+      cadastro novo com e-mail real (login e recuperação), login por e-mail ou
+      celular (contas antigas), página `/recuperar-senha` com abas E-mail
+      (`sendPasswordResetEmail`, resposta genérica) e SMS (Firebase Phone
+      Auth: vincular celular verificado em Ajustes → Segurança e acesso e
+      redefinir senha após OTP). Contas antigas adicionam e-mail de
+      recuperação com `verifyBeforeUpdateEmail` após reautenticação.
+- [ ] **Ativar SMS no Firebase Console (passo da operadora):** Authentication
+      → Sign-in method → ativar **Phone**; em Authentication → Settings →
+      SMS region policy, permitir Brasil (+55); se o console exigir, migrar o
+      projeto para o plano **Blaze** (SMS tem custo por mensagem fora da cota
+      gratuita); cadastrar números de teste em Authentication → Sign-in
+      method → Phone → Phone numbers for testing para validar sem custo;
+      confirmar em Authentication → Settings → Authorized domains o domínio
+      de produção (`https-githubcom-eriisz-fluxopro.vercel.app`) para links de
+      redefinição/verificação. Sem isso, a aba SMS mostra aviso honesto de
+      não ativado (erro `auth/operation-not-allowed`/`auth/billing-not-enabled`)
+      e a recuperação por e-mail continua funcionando.
 - [ ] Variáveis de produção do Firebase e da integração `/api/muse` configuradas no
       ambiente de deploy (fora do código, sem segredos no repositório).
 - [ ] Monitoramento de erros e performance em produção.
@@ -118,6 +136,7 @@ npm install
 npm run dev            # desenvolvimento
 npm run verify:commercial   # simulações do motor comercial (4 personas)
 npm run verify:legal        # aceite versionado e exportação JSON/CSV
+npm run verify:auth         # recuperação e-mail/SMS, E.164, olho na senha
 npm run verify:expenses
 npm run verify:goals
 npm run verify:integrity

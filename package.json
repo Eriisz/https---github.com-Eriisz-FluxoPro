@@ -17,7 +17,8 @@
     "verify:product": "node scripts/verify-product.mjs",
     "verify:commercial": "node scripts/verify-commercial.mjs",
     "verify:native": "node scripts/verify-native.mjs",
-    "verify:legal": "node scripts/verify-legal.mjs"
+    "verify:legal": "node scripts/verify-legal.mjs",
+    "verify:auth": "node scripts/verify-auth-recovery.mjs"
   },
   "dependencies": {
     "@capacitor/app": "^9.0.2",

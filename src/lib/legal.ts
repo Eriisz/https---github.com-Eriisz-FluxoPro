@@ -28,8 +28,8 @@ export function legalConfigPending(): string[] {
 }
 
 export const LEGAL_VERSIONS = {
-  terms: '2.0.0',
-  privacy: '2.0.0',
+  terms: '2.1.0',
+  privacy: '2.1.0',
   cookies: '1.0.0',
 } as const;
 
@@ -44,8 +44,15 @@ export const LEGAL_HISTORY: Array<{
 }> = [
   {
     document: 'Termos de uso',
-    version: '2.0.0',
+    version: '2.1.0',
     date: LEGAL_EFFECTIVE_DATE,
+    summary:
+      'Recuperação de acesso por e-mail e por SMS (celular verificado), responsabilidades sobre e-mail/celular cadastrados e códigos de verificação.',
+  },
+  {
+    document: 'Termos de uso',
+    version: '2.0.0',
+    date: '2026-12-12',
     summary:
       'Versão completa: objeto e limites do serviço, elegibilidade, conta, planos/renovação/cancelamento/reembolso, uso aceitável, propriedade intelectual, disponibilidade, responsabilidade, encerramento e foro.',
   },
@@ -57,8 +64,15 @@ export const LEGAL_HISTORY: Array<{
   },
   {
     document: 'Privacidade',
-    version: '2.0.0',
+    version: '2.1.0',
     date: LEGAL_EFFECTIVE_DATE,
+    summary:
+      'E-mail real de login/recuperação e celular verificado por SMS: finalidades, bases legais e operadores de autenticação e envio de códigos.',
+  },
+  {
+    document: 'Privacidade',
+    version: '2.0.0',
+    date: '2026-12-12',
     summary:
       'Versão completa LGPD: controlador e encarregado, categorias de dados, finalidades e bases legais, operadores, transferência internacional, retenção, direitos do titular, decisões automatizadas, incidentes e menores.',
   },

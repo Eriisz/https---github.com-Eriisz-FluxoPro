@@ -13,6 +13,7 @@ import { CsvReconciliation } from '@/components/settings/CsvReconciliation';
 import { NativeAppCard } from '@/components/native/NativeAppCard';
 import { PageSkeleton } from '@/components/shared/PageSkeleton';
 import { PrivacyDataCard } from '@/components/legal/PrivacyDataCard';
+import { SecurityAccessCard } from '@/components/settings/SecurityAccessCard';
 import Link from 'next/link';
 
 export default function SettingsPage() {
@@ -58,6 +59,7 @@ export default function SettingsPage() {
             </CardContent>
         </Card>
 
+        <SecurityAccessCard userProfile={userProfile} />
         <PrivacyDataCard userProfile={userProfile} />
         <NativeAppCard />
         <ImportExport />

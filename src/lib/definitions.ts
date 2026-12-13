@@ -60,6 +60,14 @@ export type User = {
     id: string;
     name: string;
     phoneNumber: string;
+    /** E-mail real de login/recuperação (contas novas e migradas). */
+    email?: string;
+    /** E-mail aguardando confirmação para virar login/recuperação. */
+    recoveryEmail?: string;
+    recoveryEmailPendingSince?: string;
+    /** Celular verificado por SMS e vinculado no Firebase Auth (E.164). */
+    verifiedPhoneNumber?: string;
+    phoneVerifiedAt?: string;
     createdAt: string;
     legalAcceptance?: import('@/lib/legal').LegalAcceptance;
     consents?: import('@/lib/legal').OptionalConsents;

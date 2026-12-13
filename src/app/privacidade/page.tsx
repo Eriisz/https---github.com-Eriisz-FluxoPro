@@ -28,7 +28,7 @@ const sections: LegalSection[] = [
   {
     title: 'Dados que tratamos, por categoria',
     bullets: [
-      'Dados de conta e identificação: nome informado no cadastro, número de celular usado como identificador de login, identificador interno da conta e data de criação. A senha é armazenada apenas de forma protegida pelo Firebase Authentication; não temos acesso à sua senha em texto puro.',
+      'Dados de conta e identificação: nome informado no cadastro, e-mail real usado como login e canal de recuperação de senha, número de celular informado no perfil e, se você vincular, celular verificado por código SMS, identificador interno da conta e data de criação. Contas antigas criadas só com celular podem adicionar e-mail de recuperação e vincular o celular em Ajustes → Segurança e acesso. A senha é armazenada apenas de forma protegida pelo Firebase Authentication; não temos acesso à sua senha em texto puro.',
       'Dados financeiros registrados por você: contas e cartões que você cadastra (nome, tipo, saldo inicial, limite e dias de fechamento/vencimento), categorias, orçamentos, metas e lançamentos de receitas e despesas (descrição, valor, data, status e vínculos). São dados que você digita ou importa — não vêm do seu banco.',
       'Arquivos importados: extratos em CSV que você envia manualmente para conciliação. O conteúdo importado vira lançamentos na sua conta; você decide o que importar e pode apagar depois.',
       'Registros de aceite e consentimento: versões dos Termos, desta Política e da página de Cookies aceitas, data/hora e método do aceite, e suas escolhas opcionais (notificações e comunicações do produto), para comprovação legal.',
@@ -47,7 +47,7 @@ const sections: LegalSection[] = [
   {
     title: 'Finalidades e bases legais',
     bullets: [
-      'Criar e operar sua conta, autenticar o login e exibir painel, histórico, faturas, orçamentos, metas, lembretes e inteligência financeira: execução de contrato (art. 7º, V).',
+      'Criar e operar sua conta, autenticar o login, enviar link de recuperação de senha por e-mail e código de verificação por SMS para o celular que você vincular, e exibir painel, histórico, faturas, orçamentos, metas, lembretes e inteligência financeira: execução de contrato (art. 7º, V) e segurança da conta.',
       'Calcular score, valor seguro, cenários, anomalias, recorrências e próximas ações dentro da sua própria conta: execução de contrato (art. 7º, V).',
       'Enviar notificações e lembretes que você ativou e comunicações sobre o produto que você autorizou: consentimento (art. 7º, I), revogável a qualquer momento em Ajustes.',
       'Manter segurança, prevenir fraude e abuso, registrar aceites e cumprir obrigações legais e regulatórias: cumprimento de obrigação legal (art. 7º, II), exercício regular de direitos (art. 7º, VI) e legítimo interesse (art. 7º, IX), com avaliação de impacto quando aplicável.',
@@ -61,7 +61,7 @@ const sections: LegalSection[] = [
       'Não vendemos seus dados. Compartilhamos apenas o necessário com operadores que tratam dados em nosso nome, sob contrato e instruções nossas:',
     ],
     bullets: [
-      'Google Firebase (Authentication, Firestore e, se ativado, Cloud Messaging para push): autenticação, banco de dados da sua conta e entrega de notificações.',
+      'Google Firebase (Authentication, Firestore e, se ativado, Cloud Messaging para push): autenticação por e-mail/senha e por telefone (códigos SMS de verificação e recuperação), envio de e-mails de verificação/redefinição de senha, banco de dados da sua conta e entrega de notificações. Operadoras de telecomunicações entregam o SMS ao seu número.',
       'Vercel: hospedagem do site/aplicativo web e métricas agregadas de desempenho (Speed Insights).',
       'Google Play / App Store e provedor de pagamento, quando a cobrança estiver ativa: processamento de assinaturas e reembolsos conforme as regras da loja/provedor.',
       'Autoridades públicas, quando houver obrigação legal ou ordem válida, limitando o compartilhamento ao exigido.',
@@ -96,7 +96,7 @@ const sections: LegalSection[] = [
       'Você pode exercer, a qualquer momento e gratuitamente, os direitos de confirmação e acesso, correção, anonimização/bloqueio/eliminação de dados desnecessários ou tratados em desconformidade, portabilidade, eliminação de dados tratados com consentimento, informação sobre compartilhamentos, informação sobre a possibilidade de não consentir e revogação do consentimento.',
     ],
     bullets: [
-      'Acessar e corrigir: seus dados estão visíveis no app; nome do perfil pode ser corrigido em Ajustes → Perfil. O celular de login não é alterável pelo app por segurança — fale com o suporte se precisar.',
+      'Acessar e corrigir: seus dados estão visíveis no app; nome do perfil pode ser corrigido em Ajustes → Perfil. E-mail de recuperação e celular verificado podem ser adicionados em Ajustes → Segurança e acesso; para trocar e-mail ou celular já verificados, fale com o suporte por segurança.',
       'Exportar (portabilidade): em Ajustes → Privacidade e seus dados, baixe o JSON completo da conta e o CSV de lançamentos, gerados a partir dos seus dados reais.',
       'Excluir: em Ajustes → Privacidade e seus dados → Excluir conta, ou pelas instruções públicas da página de exclusão de conta.',
       'Revogar consentimentos opcionais: notificações e comunicações do produto podem ser desligadas em Ajustes → Privacidade e seus dados; a revogação não afeta tratamentos anteriores lícitos.',

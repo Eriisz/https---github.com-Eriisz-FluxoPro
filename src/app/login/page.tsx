@@ -18,10 +18,12 @@ import { Loader2 } from 'lucide-react';
 import { FluxoProLogo } from '@/components/brand/FluxoProLogo';
 import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
 import { useAuth } from '@/firebase';
+import { PasswordInput } from '@/components/auth/PasswordInput';
+import { authErrorMessage, resolveLoginEmail } from '@/lib/auth-recovery';
 import { FirebaseError } from 'firebase/app';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,20 +36,19 @@ export default function LoginPage() {
     setIsSubmitting(true);
     setError(null);
     try {
-      // We are using a dummy domain since we are using phone number as the identifier
-      await initiateEmailSignIn(auth, `${email}@fluxopro.com`, password);
+      // E-mail real (contas novas/migradas) ou celular (contas antigas,
+      // cujo login no Firebase usa e-mail fictício @fluxopro.com).
+      await initiateEmailSignIn(auth, resolveLoginEmail(identifier), password);
       toast({
         title: 'Login bem-sucedido!',
         description: 'Redirecionando para o painel...',
       });
       router.push('/');
     } catch (error: any) {
-        let description = 'Ocorreu um erro desconhecido.';
-        if (error instanceof FirebaseError) {
-            if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
-                description = 'Telefone ou senha inválidos.';
-            }
-        }
+        const description =
+          error instanceof FirebaseError
+            ? authErrorMessage(error.code, 'login')
+            : 'Ocorreu um erro desconhecido.';
       setError(description);
       toast({
         variant: 'destructive',
@@ -66,30 +67,36 @@ export default function LoginPage() {
           <div className="mb-4 flex justify-center"><FluxoProLogo showTagline markClassName="h-12 w-12" /></div>
           <CardTitle className="text-2xl">Login FluxoPro</CardTitle>
           <CardDescription>
-            Digite seu celular e senha para acessar sua conta
+            Digite seu e-mail ou celular e sua senha para acessar sua conta
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSignIn} className="grid gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="phone">Celular</Label>
+              <Label htmlFor="identifier">E-mail ou celular</Label>
               <Input
-                id="phone"
-                type="tel"
-                placeholder="Seu número de celular"
+                id="identifier"
+                type="text"
+                inputMode="email"
+                placeholder="voce@exemplo.com ou (71) 99999-9999"
                 required
-                value={email}
-                onChange={(e) => { setEmail(e.target.value); setError(null); }}
-                autoComplete="tel"
+                value={identifier}
+                onChange={(e) => { setIdentifier(e.target.value); setError(null); }}
+                autoComplete="username"
               />
             </div>
             <div className="grid gap-2">
-              <div className="flex items-center">
+              <div className="flex items-center justify-between">
                 <Label htmlFor="password">Senha</Label>
+                <Link
+                  href="/recuperar-senha"
+                  className="text-sm font-medium text-primary underline underline-offset-4"
+                >
+                  Esqueci minha senha
+                </Link>
               </div>
-              <Input
+              <PasswordInput
                 id="password"
-                type="password"
                 required
                 value={password}
                 onChange={(e) => { setPassword(e.target.value); setError(null); }}

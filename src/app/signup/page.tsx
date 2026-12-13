@@ -23,10 +23,19 @@ import { useFirestore } from '@/firebase';
 import { FirebaseError } from 'firebase/app';
 import { Checkbox } from '@/components/ui/checkbox';
 import { buildLegalAcceptance, LEGAL_VERSIONS } from '@/lib/legal';
+import { PasswordInput } from '@/components/auth/PasswordInput';
+import {
+  authErrorMessage,
+  isValidEmail,
+  isValidPhoneBR,
+  normalizeEmail,
+  onlyDigits,
+} from '@/lib/auth-recovery';
 
 export default function SignupPage() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -51,15 +60,25 @@ export default function SignupPage() {
       });
       return;
     }
+    if (!isValidEmail(email)) {
+      setError('Informe um e-mail real válido. Ele será seu login e o canal de recuperação de senha.');
+      return;
+    }
+    if (!isValidPhoneBR(phone)) {
+      setError('Informe um celular brasileiro válido com DDD.');
+      return;
+    }
     if (!acceptedTerms || !acceptedPrivacy) {
       setError('Para criar a conta, aceite os Termos de uso e a Política de Privacidade.');
       return;
     }
     setIsSubmitting(true);
     try {
-        // We are using a dummy domain since we are using phone number as the identifier
-        const email = `${phone}@fluxopro.com`;
-        const userCredential = await initiateEmailSignUp(auth, email, password);
+        // Contas novas usam e-mail real no Firebase Auth (login e
+        // recuperação). O celular fica no perfil e pode ser verificado
+        // por SMS depois, em Ajustes → Segurança e acesso.
+        const realEmail = normalizeEmail(email);
+        const userCredential = await initiateEmailSignUp(auth, realEmail, password);
 
         // The user object is available in the credential post-signup.
         if (userCredential && userCredential.user) {
@@ -69,7 +88,8 @@ export default function SignupPage() {
                 id: user.uid,
                 userId: user.uid,
                 name: name,
-                phoneNumber: phone,
+                email: realEmail,
+                phoneNumber: onlyDigits(phone),
                 createdAt: new Date().toISOString(),
                 legalAcceptance: buildLegalAcceptance('signup-checkbox'),
                 consents: {
@@ -86,15 +106,10 @@ export default function SignupPage() {
         });
         router.push('/login');
     } catch (error: any) {
-        let description = 'Ocorreu um erro desconhecido. Tente novamente.';
-        if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
-            description = 'Este número de celular já está em uso. Tente fazer login.';
-        } else if (error instanceof FirebaseError && error.code === 'auth/weak-password') {
-            description = 'A senha é muito fraca. Ela deve ter pelo menos 6 caracteres.';
-        }
-        else if (error.message) {
-            description = error.message;
-        }
+        const description =
+          error instanceof FirebaseError
+            ? authErrorMessage(error.code, 'signup')
+            : 'Ocorreu um erro desconhecido. Tente novamente.';
         
         setError(description);
         toast({
@@ -132,6 +147,21 @@ export default function SignupPage() {
               />
             </div>
             <div className="grid gap-2">
+              <Label htmlFor="email">E-mail</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="voce@exemplo.com"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+              />
+              <p className="text-xs text-muted-foreground">
+                Seu login e o canal para recuperar a senha se esquecer.
+              </p>
+            </div>
+            <div className="grid gap-2">
               <Label htmlFor="phone">Celular</Label>
               <Input
                 id="phone"
@@ -145,9 +175,8 @@ export default function SignupPage() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="password">Senha</Label>
-              <Input
+              <PasswordInput
                 id="password"
-                type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -157,9 +186,8 @@ export default function SignupPage() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="confirm-password">Confirmar Senha</Label>
-              <Input
+              <PasswordInput
                 id="confirm-password"
-                type="password"
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}

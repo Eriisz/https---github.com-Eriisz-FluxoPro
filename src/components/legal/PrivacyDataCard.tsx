@@ -22,6 +22,7 @@ import { Download, FileSpreadsheet, Loader2, ShieldCheck, Trash2 } from 'lucide-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/auth/PasswordInput';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import {
@@ -375,9 +376,8 @@ export function PrivacyDataCard({ userProfile }: { userProfile?: UserProfile | n
             </div>
             <div className="grid gap-2">
               <Label htmlFor="delete-password">Sua senha</Label>
-              <Input
+              <PasswordInput
                 id="delete-password"
-                type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"

@@ -34,6 +34,8 @@ const sections: LegalSection[] = [
     title: 'Sua conta e segurança',
     bullets: [
       'Você é responsável pela guarda da sua senha, por usar uma senha exclusiva e pelas atividades realizadas na sua conta.',
+      'Mantenha seu e-mail de recuperação e seu celular verificado atualizados e sob seu controle: quem tiver acesso ao seu e-mail ou receber o código SMS enviado ao seu número poderá redefinir a senha. Nunca compartilhe códigos de verificação — o FluxoPro nunca pede o código fora das telas oficiais do app/site.',
+      'A recuperação por e-mail depende de e-mail real cadastrado/confirmado; a recuperação por SMS depende de celular previamente vinculado e verificado em Ajustes → Segurança e acesso e da disponibilidade do provedor de envio. Contas antigas criadas só com celular devem adicionar e-mail e/ou vincular o celular já logadas para usar a recuperação.',
       'Avise-nos imediatamente ' + support + ' se suspeitar de acesso indevido ou uso não autorizado.',
       'Podemos suspender ou encerrar contas com indícios de fraude, abuso ou violação destes Termos, com aviso quando isso não comprometer a segurança do serviço ou de terceiros.',
       'No aplicativo Android, o desbloqueio por biometria é opcional e processado pelo sistema do aparelho; o FluxoPro não recebe nem armazena sua biometria.',

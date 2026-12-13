@@ -44,6 +44,7 @@ import { useData } from '@/context/DataContext';
 import { GlobalSearch } from '@/components/search/GlobalSearch';
 import { FluxoProLogo, FluxoProMark } from '@/components/brand/FluxoProLogo';
 import { LegalAcceptanceBanner } from '@/components/legal/LegalAcceptanceBanner';
+import { RecoverySetupBanner } from '@/components/auth/RecoverySetupBanner';
 
 
 const navItems = [
@@ -69,7 +70,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const { isBalanceVisible, toggleBalanceVisibility } = useData();
   const [authWaitTimedOut, setAuthWaitTimedOut] = React.useState(false);
 
-  const isAuthPage = pathname === '/login' || pathname === '/signup';
+  const isAuthPage =
+    pathname === '/login' || pathname === '/signup' || pathname === '/recuperar-senha';
   const isPublicPage =
     isAuthPage ||
     pathname === '/demo' ||
@@ -268,6 +270,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <main className="flex min-w-0 flex-col flex-1 p-4 md:p-8">
               <div key={pathname} className="animate-fluxo-enter w-full max-w-7xl mx-auto">
                 <LegalAcceptanceBanner userProfile={userProfile} isProfileLoading={isProfileLoading} />
+                <RecoverySetupBanner userProfile={userProfile} isProfileLoading={isProfileLoading} />
                 {children}
               </div>
             </main>
