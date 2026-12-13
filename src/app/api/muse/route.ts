@@ -47,7 +47,7 @@ export const dynamic = 'force-dynamic';
 
 const MONTH_RE = /^\d{4}-\d{2}$/;
 const SAVINGS_MONTHLY_TARGET = 200;
-const SAVINGS_ACTIVE_FROM = '2027-01';
+const SAVINGS_ACTIVE_FROM = '2026-12';
 
 const actionSchema = z.object({
   action: z.enum([
