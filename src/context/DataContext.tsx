@@ -5,7 +5,7 @@ import React, { createContext, useContext, ReactNode, useState, useEffect, useCa
 import { usePathname } from 'next/navigation';
 import { useUser, useCollection, useMemoFirebase, useFirestore } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
-import type { Account, Category, Budget, Goal, Transaction } from '@/lib/definitions';
+import type { Account, Category, Budget, Commitment, Goal, Transaction } from '@/lib/definitions';
 import { prepareCardTransaction } from '@/lib/cards';
 import { Loader } from 'lucide-react';
 
@@ -15,6 +15,7 @@ interface DataContextProps {
   budgets: Budget[] | null;
   goals: Goal[] | null;
   allTransactions: Transaction[] | null;
+  commitments: Commitment[] | null;
   isLoading: boolean;
   isBalanceVisible: boolean;
   toggleBalanceVisibility: () => void;
@@ -173,7 +174,20 @@ function buildDemoData(referenceDate: Date) {
     date: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth() - 1 + index, 10),
     categoryId: 'leisure', accountId: demoCard.id, type: 'expense', status: 'PENDING', groupId: 'demo-card-group', installments: { current: index + 1, total: 3 },
   }, demoCard, dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth() - 1, 10)));
+  const demoDay = (offsetMonths: number, day: number) => {
+    const base = new Date(referenceDate.getFullYear(), referenceDate.getMonth() + offsetMonths, 1);
+    const last = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+    return `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(Math.min(day, last)).padStart(2, '0')}`;
+  };
+  const commitments: Commitment[] = [
+    { id: 'demo-salary', userId: demoUserId, description: 'Salário mensal', amount: 12800, type: 'income', startDate: demoDay(1, 5), categoryId: 'salary', accountId: 'checking', recurrence: 'monthly', reminderDays: 1, createdAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1), updatedAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1) },
+    { id: 'demo-rent', userId: demoUserId, description: 'Aluguel e condomínio', amount: 2800, type: 'expense', startDate: demoDay(0, 6), categoryId: 'housing', accountId: 'checking', recurrence: 'monthly', reminderDays: 3, createdAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1), updatedAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1) },
+    { id: 'demo-streaming', userId: demoUserId, description: 'Streaming de vídeo', amount: 39.9, type: 'expense', startDate: demoDay(0, 8), categoryId: 'subscriptions', accountId: 'checking', recurrence: 'monthly', reminderDays: 0, createdAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1), updatedAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1) },
+    { id: 'demo-course', userId: demoUserId, description: 'Curso parcelado', amount: 249, type: 'expense', startDate: demoDay(0, 14), categoryId: 'leisure', accountId: 'checking', recurrence: 'monthly', installments: { current: 2, total: 6 }, reminderDays: 3, createdAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1), updatedAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1) },
+    { id: 'demo-energy', userId: demoUserId, description: 'Conta de energia', amount: 285, type: 'expense', startDate: demoDay(0, 27), categoryId: 'housing', accountId: 'checking', recurrence: 'monthly', reminderDays: 3, createdAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1), updatedAt: dateAtNoon(referenceDate.getFullYear(), referenceDate.getMonth(), 1) },
+  ];
   return {
+    commitments,
     accounts: [demoCard,
       { id: 'checking', userId: demoUserId, name: 'Conta principal', type: 'ContaCorrente' as const, initialBalance: 18500 },
       { id: 'reserve', userId: demoUserId, name: 'Reserva', type: 'Investimento' as const, initialBalance: 7200 },
@@ -253,7 +267,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
   );
   const { data: allTransactions, isLoading: loadingAllTransactions } = useCollection<Transaction>(allTransactionsQuery);
 
+  const commitmentsQuery = useMemoFirebase(
+    () => (user ? query(collection(firestore, `users/${user.uid}/commitments`)) : null),
+    [firestore, user]
+  );
+  const { data: commitments, isLoading: loadingCommitments } = useCollection<Commitment>(commitmentsQuery);
+
   const isLoading =
+    loadingCommitments ||
     loadingAccounts ||
     loadingCategories ||
     loadingBudgets ||
@@ -266,6 +287,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     budgets,
     goals,
     allTransactions,
+    commitments,
     isLoading,
     isBalanceVisible,
     toggleBalanceVisibility,

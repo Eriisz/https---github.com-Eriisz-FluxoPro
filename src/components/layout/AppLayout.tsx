@@ -31,6 +31,7 @@ import {
   Eye,
   EyeOff,
   Search,
+  CalendarDays,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -50,6 +51,7 @@ import { RecoverySetupBanner } from '@/components/auth/RecoverySetupBanner';
 const navItems = [
   { href: '/', label: 'Painel', icon: LayoutDashboard },
   { href: '/inteligencia', label: 'Inteligência', icon: BrainCircuit },
+  { href: '/calendario', label: 'Calendário', icon: CalendarDays },
   { href: '/history', label: 'Histórico', icon: Wallet },
   { href: '/accounts', label: 'Contas', icon: Landmark },
   { href: '/cards', label: 'Faturas', icon: CreditCard },

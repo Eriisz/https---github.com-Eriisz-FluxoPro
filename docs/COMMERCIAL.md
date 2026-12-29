@@ -137,6 +137,7 @@ npm run dev            # desenvolvimento
 npm run verify:commercial   # simulações do motor comercial (4 personas)
 npm run verify:legal        # aceite versionado e exportação JSON/CSV
 npm run verify:auth         # recuperação e-mail/SMS, E.164, olho na senha
+npm run verify:calendar     # calendário financeiro: projeção diária, recorrências, parcelas, baixa sem duplicar
 npm run verify:expenses
 npm run verify:goals
 npm run verify:integrity
@@ -149,3 +150,23 @@ As simulações de `scripts/verify-commercial.mjs` são determinísticas e cobre
 apertado, renda alta poupadora (com anomalia e drift), pressão de cartão/dívida e
 dados vazios/inválidos, com asserções sobre score, valor seguro, runway, recorrências,
 anomalias, cenários e simulador.
+
+## Calendário financeiro (29/12/2026)
+
+Rota `/calendario` com grade do mês, saldo previsto ao fim de cada dia
+(folga/aperto), painel do dia, resumo do mês, próximos 7 dias e olho para
+esconder valores. Sem Open Finance: os dados entram por lançamentos,
+pendências, faturas de cartão e **compromissos agendados** cadastrados
+manualmente (coleção `commitments`: descrição, valor, entrada/saída, data,
+categoria, conta/cartão, recorrência semanal/mensal/anual, parcelas,
+lembrete 0/1/3/7 dias e observação). Baixar uma ocorrência ("Paguei"/"Recebi")
+cria o lançamento real vinculado e marca a ocorrência no mesmo lote, sem
+dupla contagem; desfazer apaga o lançamento e reabre a ocorrência.
+Recorrências detectadas pela inteligência são sugeridas, nunca criadas
+automaticamente. Motor puro em `src/lib/calendar-engine.ts` (dias civis
+America/Bahia, dia 31 preso ao fim do mês, fatura sai uma vez no vencimento).
+Lembretes viram notificação local no app Android via ponte nativa; na web,
+o alerta fica dentro do app (próximos 7 dias + resumo no painel).
+Exportação LGPD, backup/restauração e exclusão de conta cobrem a coleção;
+regras do Firestore restringem `commitments` ao dono (publicar as regras no
+Firebase Console/CLI junto do deploy web).

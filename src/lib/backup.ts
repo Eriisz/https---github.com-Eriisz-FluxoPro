@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const BACKUP_COLLECTIONS = ['accounts', 'categories', 'budgets', 'goals', 'transactions'] as const;
+export const BACKUP_COLLECTIONS = ['accounts', 'categories', 'budgets', 'goals', 'transactions', 'commitments'] as const;
 const id = z.string().min(1).max(128).refine(v => !v.includes('/') && v !== '.' && v !== '..', 'Identificador inválido.');
 const amount = z.number().finite().refine(v => Number.isSafeInteger(Math.round(v * 100)), 'Valor fora do limite.');
 const date = z.string().datetime({ offset: true });
@@ -11,7 +11,8 @@ const backupSchema = z.object({
   categories: z.array(z.object({ ...owned, name: z.string().min(1), type: z.enum(['income', 'expense']), color: z.string().min(1) }).strict()),
   budgets: z.array(z.object({ ...owned, limit: amount.refine(v => v >= 0), month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), categoryId: id.nullable().optional() }).strict()),
   goals: z.array(z.object({ ...owned, name: z.string().min(1), targetAmount: amount.refine(v => v > 0), currentAmount: amount.refine(v => v >= 0), targetDate: date.nullable() }).strict()),
-  transactions: z.array(z.object({ ...owned, value: amount, date, categoryId: z.string(), accountId: id, description: z.string().min(1), groupId: id.nullable().optional(), installments: z.object({ current: z.number().int().positive(), total: z.number().int().positive() }).strict().refine(v => v.current <= v.total).optional(), type: z.enum(['income', 'expense']), status: z.enum(['PAID', 'PENDING', 'RECEIVED', 'LATE']), invoiceMonth: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(), invoiceClosingDate: calendarDay.optional(), invoiceDueDate: calendarDay.optional(), paidFromAccountId: id.optional(), paidAt: date.optional() }).strict()),
+  transactions: z.array(z.object({ ...owned, value: amount, date, categoryId: z.string(), accountId: id, description: z.string().min(1), groupId: id.nullable().optional(), installments: z.object({ current: z.number().int().positive(), total: z.number().int().positive() }).strict().refine(v => v.current <= v.total).optional(), type: z.enum(['income', 'expense']), status: z.enum(['PAID', 'PENDING', 'RECEIVED', 'LATE']), invoiceMonth: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(), invoiceClosingDate: calendarDay.optional(), invoiceDueDate: calendarDay.optional(), paidFromAccountId: id.optional(), paidAt: date.optional(), commitmentId: id.optional(), commitmentOccurrenceDate: calendarDay.optional() }).strict()),
+  commitments: z.array(z.object({ ...owned, description: z.string().min(1), amount: amount.refine(v => v > 0), type: z.enum(['income', 'expense']), startDate: calendarDay, categoryId: id.nullable().optional(), accountId: id.nullable().optional(), recurrence: z.enum(['none', 'weekly', 'monthly', 'yearly']), installments: z.object({ current: z.number().int().positive(), total: z.number().int().positive() }).strict().refine(v => v.current <= v.total).nullable().optional(), endDate: calendarDay.nullable().optional(), reminderDays: z.union([z.literal(0), z.literal(1), z.literal(3), z.literal(7)]), note: z.string().optional(), paidOccurrences: z.array(z.object({ date: calendarDay, transactionId: id }).strict()).optional(), createdAt: date, updatedAt: date }).strict()).optional().default([]),
 }).strict();
 export type Backup = z.infer<typeof backupSchema>;
 

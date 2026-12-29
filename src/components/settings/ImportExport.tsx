@@ -32,7 +32,7 @@ import {
 import { BACKUP_COLLECTIONS, parseBackup, backupRestorePlan, type Backup } from '@/lib/backup';
 
 const collectionsToExport = BACKUP_COLLECTIONS;
-const labels = { accounts: 'Contas', categories: 'Categorias', budgets: 'Orçamentos', goals: 'Metas', transactions: 'Transações' };
+const labels = { accounts: 'Contas', categories: 'Categorias', budgets: 'Orçamentos', goals: 'Metas', transactions: 'Transações', commitments: 'Compromissos' };
 
 function downloadBackup(data: unknown, filename: string) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));

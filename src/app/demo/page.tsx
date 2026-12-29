@@ -1,6 +1,7 @@
 'use client';
 
 import { CardInvoices } from '@/components/cards/CardInvoices';
+import { CalendarPageContent } from '@/components/calendar/CalendarPageContent';
 import Link from 'next/link';
 import { ArrowRight, BrainCircuit, CircleHelp, ShieldCheck } from 'lucide-react';
 import { FluxoProMark } from '@/components/brand/FluxoProLogo';
@@ -72,6 +73,7 @@ export default function DemoPage() {
           </Card>
         </section>
         <DashboardPageContent />
+        <section id="demo-calendar" aria-label="Exemplo de calendário financeiro"><CalendarPageContent /></section>
         <section id="demo-invoices" aria-label="Exemplo de faturas"><h2 className="mb-4 text-2xl font-semibold">Faturas de demonstração</h2><CardInvoices /></section>
       </div>
     </DemoDataProvider>

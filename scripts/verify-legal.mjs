@@ -52,6 +52,9 @@ const collections = {
     },
   ],
 };
+collections.commitments = [
+  { id: 'c1', userId: 'demo', description: 'Aluguel', amount: 2800, type: 'expense', startDate: '2027-01-06', recurrence: 'monthly', reminderDays: 3 },
+];
 const exported = legal.buildDataExport({
   profile: { id: 'demo', name: 'Pessoa Demo', phoneNumber: '000', legalAcceptance: acceptance },
   collections,
@@ -61,9 +64,10 @@ assert.equal(exported.format, 'fluxopro-data-export');
 assert.equal(exported.profile.name, 'Pessoa Demo');
 assert.equal(exported.accounts.length, 2);
 assert.equal(exported.transactions.length, 3);
+assert.equal(exported.commitments.length, 1);
 assert.deepEqual(
   Object.keys(exported).sort(),
-  ['accounts', 'budgets', 'categories', 'exportedAt', 'format', 'formatVersion', 'goals', 'profile', 'transactions'],
+  ['accounts', 'budgets', 'categories', 'commitments', 'exportedAt', 'format', 'formatVersion', 'goals', 'profile', 'transactions'],
 );
 JSON.parse(JSON.stringify(exported)); // serializável
 
@@ -79,7 +83,7 @@ assert.ok(lines[3].includes('-880,50'));
 
 // Coleções de exclusão/exportação cobrem o modelo real.
 assert.deepEqual([...legal.USER_DATA_COLLECTIONS], [
-  'accounts', 'categories', 'budgets', 'goals', 'transactions',
+  'accounts', 'categories', 'budgets', 'goals', 'transactions', 'commitments',
 ]);
 
 console.log('verify:legal OK — aceite versionado, exportação JSON/CSV e coleções conferidos.');

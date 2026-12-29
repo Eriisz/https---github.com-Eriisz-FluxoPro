@@ -251,6 +251,12 @@ try {
   pass('Aportes concorrentes não perdem valores nem ultrapassam o alvo');
 
   await firestore.setDoc(ref('budgets', 'budget'), { id: 'budget', userId: uid, limit: 500, month: '2026-10' });
+  await firestore.setDoc(ref('commitments', 'rent'), {
+    id: 'rent', userId: uid, description: 'Aluguel', amount: 1500, type: 'expense',
+    startDate: '2027-01-06', categoryId: null, accountId: 'bank', recurrence: 'monthly',
+    installments: null, endDate: null, reminderDays: 3, note: '', paidOccurrences: [],
+    createdAt: '2026-12-29T12:00:00.000Z', updatedAt: '2026-12-29T12:00:00.000Z',
+  });
   async function exportData() {
     const data = {};
     for (const name of BACKUP_COLLECTIONS) {
@@ -275,11 +281,13 @@ try {
   const beforeInvalid = await exportData();
   assert.throws(() => parseBackup({ ...exported, accounts: [] }));
   assert.deepEqual(canonical(await exportData()), canonical(beforeInvalid));
-  pass('Restauração recupera as cinco coleções e backup inválido não modifica dados');
+  pass('Restauração recupera as seis coleções e backup inválido não modifica dados');
 
   await assert.rejects(firestore.getDocs(firestore.collection(other.db, `users/${uid}/transactions`)), denied);
   await assert.rejects(firestore.deleteDoc(firestore.doc(other.db, `users/${uid}/goals/goal`)), denied);
-  pass('Outro usuário não lista transações nem exclui metas');
+  await assert.rejects(firestore.getDocs(firestore.collection(other.db, `users/${uid}/commitments`)), denied);
+  await assert.rejects(firestore.setDoc(firestore.doc(other.db, `users/${uid}/commitments/invasao`), { userId: uid }), denied);
+  pass('Outro usuário não lista transações, não exclui metas nem acessa compromissos');
 
   await deleteTransactions(owner.db, uid, installments[0], true);
   assert.equal((await firestore.getDocs(collection('transactions'))).size, 1);

@@ -18,6 +18,9 @@ export type Transaction = {
   invoiceDueDate?: string;
   paidFromAccountId?: string;
   paidAt?: string;
+  /** Lançamento gerado ao baixar uma ocorrência de compromisso do calendário. */
+  commitmentId?: string;
+  commitmentOccurrenceDate?: string; // YYYY-MM-DD
 };
 
 export type Account = {
@@ -74,3 +77,27 @@ export type User = {
 }
     
     
+/** Compromisso agendado do calendário financeiro (sem Open Finance: cadastro manual). */
+export type Commitment = {
+  id: string;
+  userId: string;
+  description: string;
+  /** Valor positivo; o sinal vem de `type`. */
+  amount: number;
+  type: 'income' | 'expense';
+  /** Primeira ocorrência (YYYY-MM-DD, dia civil America/Bahia). */
+  startDate: string;
+  categoryId?: string | null;
+  accountId?: string | null;
+  recurrence: 'none' | 'weekly' | 'monthly' | 'yearly';
+  /** Parcelas: ocorrência inicial é a parcela `current` de `total` (mensal). */
+  installments?: { current: number; total: number } | null;
+  /** Última data possível de ocorrência (YYYY-MM-DD), opcional. */
+  endDate?: string | null;
+  reminderDays: 0 | 1 | 3 | 7;
+  note?: string;
+  /** Ocorrências baixadas: geraram lançamento real, não entram de novo na projeção. */
+  paidOccurrences?: Array<{ date: string; transactionId: string }>;
+  createdAt: string;
+  updatedAt: string;
+};

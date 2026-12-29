@@ -28,13 +28,13 @@ export function legalConfigPending(): string[] {
 }
 
 export const LEGAL_VERSIONS = {
-  terms: '2.1.0',
-  privacy: '2.1.0',
+  terms: '2.2.0',
+  privacy: '2.2.0',
   cookies: '1.0.0',
 } as const;
 
 /** Data de vigência das versões atuais (ISO). */
-export const LEGAL_EFFECTIVE_DATE = '2026-12-12';
+export const LEGAL_EFFECTIVE_DATE = '2026-12-29';
 
 export const LEGAL_HISTORY: Array<{
   document: 'Termos de uso' | 'Privacidade' | 'Cookies e armazenamento local';
@@ -44,8 +44,15 @@ export const LEGAL_HISTORY: Array<{
 }> = [
   {
     document: 'Termos de uso',
+    version: '2.2.0',
+    date: '2026-12-29',
+    summary:
+      'Calendário financeiro com compromissos agendados manualmente e projeção diária de saldo: a projeção é estimativa baseada nos dados cadastrados, sem conexão bancária.',
+  },
+  {
+    document: 'Termos de uso',
     version: '2.1.0',
-    date: LEGAL_EFFECTIVE_DATE,
+    date: '2026-12-12',
     summary:
       'Recuperação de acesso por e-mail e por SMS (celular verificado), responsabilidades sobre e-mail/celular cadastrados e códigos de verificação.',
   },
@@ -64,8 +71,15 @@ export const LEGAL_HISTORY: Array<{
   },
   {
     document: 'Privacidade',
+    version: '2.2.0',
+    date: '2026-12-29',
+    summary:
+      'Compromissos agendados do calendário financeiro (descrição, valor, datas, recorrência, parcelas e lembretes) incluídos na exportação e na exclusão de conta.',
+  },
+  {
+    document: 'Privacidade',
     version: '2.1.0',
-    date: LEGAL_EFFECTIVE_DATE,
+    date: '2026-12-12',
     summary:
       'E-mail real de login/recuperação e celular verificado por SMS: finalidades, bases legais e operadores de autenticação e envio de códigos.',
   },
@@ -85,7 +99,7 @@ export const LEGAL_HISTORY: Array<{
   {
     document: 'Cookies e armazenamento local',
     version: '1.0.0',
-    date: LEGAL_EFFECTIVE_DATE,
+    date: '2026-12-12',
     summary:
       'Primeira versão: descreve apenas armazenamento essencial de autenticação e preferências e a medição de desempenho da Vercel Speed Insights, sem rastreamento publicitário.',
   },
@@ -141,6 +155,7 @@ export const USER_DATA_COLLECTIONS = [
   'budgets',
   'goals',
   'transactions',
+  'commitments',
 ] as const;
 
 export type UserDataCollection = (typeof USER_DATA_COLLECTIONS)[number];
@@ -155,6 +170,7 @@ export type DataExport = {
   budgets: Array<Record<string, unknown>>;
   goals: Array<Record<string, unknown>>;
   transactions: Array<Record<string, unknown>>;
+  commitments: Array<Record<string, unknown>>;
 };
 
 export function buildDataExport(input: {
@@ -172,6 +188,7 @@ export function buildDataExport(input: {
     budgets: input.collections.budgets,
     goals: input.collections.goals,
     transactions: input.collections.transactions,
+    commitments: input.collections.commitments,
   };
 }
 

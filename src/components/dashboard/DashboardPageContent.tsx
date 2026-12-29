@@ -17,6 +17,7 @@ import { InsightsBanner } from '@/components/dashboard/InsightsBanner';
 import { CashFlowForecast } from '@/components/dashboard/CashFlowForecast';
 import { ReminderCenter } from '@/components/reminders/ReminderCenter';
 import { CommercialCommand } from '@/components/dashboard/CommercialCommand';
+import { CalendarSummary } from '@/components/dashboard/CalendarSummary';
 import { transactionCycle } from '@/lib/cards';
 import type { Transaction } from '@/lib/definitions';
 import {
@@ -197,6 +198,7 @@ export function DashboardPageContent() {
 
       <Enter delay={90}>
         <CommercialCommand />
+        <CalendarSummary />
       </Enter>
 
       <Enter delay={120}>

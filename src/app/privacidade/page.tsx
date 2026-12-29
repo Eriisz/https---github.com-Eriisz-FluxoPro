@@ -29,7 +29,7 @@ const sections: LegalSection[] = [
     title: 'Dados que tratamos, por categoria',
     bullets: [
       'Dados de conta e identificação: nome informado no cadastro, e-mail real usado como login e canal de recuperação de senha, número de celular informado no perfil e, se você vincular, celular verificado por código SMS, identificador interno da conta e data de criação. Contas antigas criadas só com celular podem adicionar e-mail de recuperação e vincular o celular em Ajustes → Segurança e acesso. A senha é armazenada apenas de forma protegida pelo Firebase Authentication; não temos acesso à sua senha em texto puro.',
-      'Dados financeiros registrados por você: contas e cartões que você cadastra (nome, tipo, saldo inicial, limite e dias de fechamento/vencimento), categorias, orçamentos, metas e lançamentos de receitas e despesas (descrição, valor, data, status e vínculos). São dados que você digita ou importa — não vêm do seu banco.',
+      'Dados financeiros registrados por você: contas e cartões que você cadastra (nome, tipo, saldo inicial, limite e dias de fechamento/vencimento), categorias, orçamentos, metas, compromissos agendados do calendário financeiro (descrição, valor, datas, recorrência, parcelas e lembretes) e lançamentos de receitas e despesas (descrição, valor, data, status e vínculos). São dados que você digita ou importa — não vêm do seu banco.',
       'Arquivos importados: extratos em CSV que você envia manualmente para conciliação. O conteúdo importado vira lançamentos na sua conta; você decide o que importar e pode apagar depois.',
       'Registros de aceite e consentimento: versões dos Termos, desta Política e da página de Cookies aceitas, data/hora e método do aceite, e suas escolhas opcionais (notificações e comunicações do produto), para comprovação legal.',
       'Dados técnicos e de uso: registros de acesso e de segurança gerados pela infraestrutura (como endereço IP, data/hora e eventos de autenticação nos provedores), preferências salvas no seu aparelho (tema, paleta, acessibilidade, visibilidade de saldos, buscas salvas e estado de lembretes) e, no site, métricas agregadas de desempenho de páginas da Vercel Speed Insights.',
@@ -77,7 +77,7 @@ const sections: LegalSection[] = [
     title: 'Retenção e eliminação',
     bullets: [
       'Dados da conta e registros financeiros: mantidos enquanto sua conta existir, para você usar o histórico e os indicadores.',
-      'Ao excluir a conta, apagamos seu perfil, suas coleções de dados (contas, categorias, orçamentos, metas e lançamentos) e seu acesso de login, conforme a página de exclusão de conta. A exclusão é irreversível: exporte antes se quiser guardar uma cópia.',
+      'Ao excluir a conta, apagamos seu perfil, suas coleções de dados (contas, categorias, orçamentos, metas, lançamentos e compromissos agendados) e seu acesso de login, conforme a página de exclusão de conta. A exclusão é irreversível: exporte antes se quiser guardar uma cópia.',
       'Registros que a lei obriga a guardar (por exemplo, registros fiscais de assinaturas pagas e registros de acesso exigidos pelo Marco Civil da Internet) podem ser retidos pelo prazo legal, com acesso restrito, e depois eliminados ou anonimizados.',
       'Cópias de segurança da infraestrutura podem levar um ciclo adicional para expirar, sem uso para outras finalidades.',
       'Dados salvos apenas no seu aparelho (preferências e estado de lembretes) são apagados ao limpar os dados do app/navegador ou ao excluir a conta pelo mesmo aparelho.',
