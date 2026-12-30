@@ -4,7 +4,7 @@
 import React, { createContext, useContext, ReactNode, useState, useEffect, useCallback, useMemo } from 'react';
 import { usePathname } from 'next/navigation';
 import { useUser, useCollection, useMemoFirebase, useFirestore } from '@/firebase';
-import { collection, query, orderBy } from 'firebase/firestore';
+import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import type { Account, Category, Budget, Commitment, Goal, Transaction } from '@/lib/definitions';
 import { prepareCardTransaction } from '@/lib/cards';
 import { Loader } from 'lucide-react';
@@ -267,14 +267,19 @@ export function DataProvider({ children }: { children: ReactNode }) {
   );
   const { data: allTransactions, isLoading: loadingAllTransactions } = useCollection<Transaction>(allTransactionsQuery);
 
-  const commitmentsQuery = useMemoFirebase(
-    () => (user ? query(collection(firestore, `users/${user.uid}/commitments`)) : null),
-    [firestore, user]
-  );
-  const { data: commitments, isLoading: loadingCommitments } = useCollection<Commitment>(commitmentsQuery);
+  // Compromissos: leitura tolerante a erro para não derrubar o app caso as
+  // regras do Firestore da coleção ainda não tenham sido publicadas.
+  const [commitments, setCommitments] = useState<Commitment[] | null>(null);
+  useEffect(() => {
+    if (!user) { setCommitments(null); return; }
+    return onSnapshot(
+      collection(firestore, `users/${user.uid}/commitments`),
+      snapshot => setCommitments(snapshot.docs.map(item => ({ ...item.data(), id: item.id }) as Commitment)),
+      () => setCommitments([]),
+    );
+  }, [firestore, user]);
 
   const isLoading =
-    loadingCommitments ||
     loadingAccounts ||
     loadingCategories ||
     loadingBudgets ||
